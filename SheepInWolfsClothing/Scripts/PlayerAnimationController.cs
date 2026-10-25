@@ -48,6 +48,7 @@ public partial class PlayerAnimationController : AnimationTree
 		}
 
 		isGrounded = _playerController.IsOnFloor();
+		
 		if (isGrounded)
 		{
 			isJumping = false;

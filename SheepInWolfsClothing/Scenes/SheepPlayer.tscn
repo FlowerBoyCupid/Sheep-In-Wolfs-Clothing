@@ -776,16 +776,26 @@ advance_mode = 2
 advance_expression = "isGrounded
 xisMoving"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a5c0v"]
+advance_mode = 2
+advance_expression = "isGrounded
+!isxMoving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4btnd"]
+advance_mode = 2
+advance_expression = "isGrounded
+isxMoving"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qfxsk"]
 states/ChargeReady/node = SubResource("AnimationNodeBlendSpace1D_riicm")
 states/ChargeReady/position = Vector2(894, 254)
 states/ChargeRun/node = SubResource("AnimationNodeBlendSpace1D_lwxoj")
 states/ChargeRun/position = Vector2(915, 347)
 states/ChargeStart/node = SubResource("AnimationNodeBlendSpace1D_wwo2x")
-states/ChargeStart/position = Vector2(700, 248)
+states/ChargeStart/position = Vector2(270, 324)
 states/End/position = Vector2(1301, 100)
 states/Idle/node = SubResource("AnimationNodeBlendSpace1D_f1qtq")
-states/Idle/position = Vector2(325, 185)
+states/Idle/position = Vector2(322, 185)
 states/JumpAscend/node = SubResource("AnimationNodeBlendSpace1D_a5c0v")
 states/JumpAscend/position = Vector2(594, 25)
 states/JumpDescend/node = SubResource("AnimationNodeBlendSpace1D_4btnd")
@@ -797,8 +807,8 @@ states/JumpReady/position = Vector2(386, 72)
 states/Start/position = Vector2(98, 185)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_tsig3")
 states/Walk/position = Vector2(452, 254)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq")]
-graph_offset = Vector2(-219.04895, 0)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd")]
+graph_offset = Vector2(123.91516, 0)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376 node_paths=PackedStringArray("_animationHandler")]
 collision_layer = 2
@@ -834,3 +844,8 @@ parameters/JumpReady/blend_position = 0.0
 parameters/Walk/blend_position = 0.0
 script = ExtResource("6_riicm")
 _playerController = NodePath("..")
+
+[node name="FrameBufferTimer" type="Timer" parent="." unique_id=1097810955]
+wait_time = 0.15
+
+[connection signal="timeout" from="FrameBufferTimer" to="." method="OnFrameBufferTimeout"]

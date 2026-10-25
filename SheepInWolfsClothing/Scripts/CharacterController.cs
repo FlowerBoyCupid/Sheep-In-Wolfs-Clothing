@@ -1,3 +1,5 @@
+// Modified 10/25/26
+
 using Godot;
 using System;
 using System.Threading.Tasks;
@@ -9,17 +11,25 @@ public partial class CharacterController : CharacterBody2D
 
 	[Signal]
 	public delegate void StartedJumpEventHandler();
+	[Signal]
+	public delegate void StartedChargeEventHandler();
 
 	[Export]
 	private PlayerAnimationController _animationHandler;
 
 	public const float PixelsPerMeter = 16;
 	public const float MHorizonalSpeed = 10f;
+	public const float ChargeHorizontalSpeed = 20f;
 	public const float JumpVelocity = -25f;
+
+	private bool _isJumpPressed = false;
+	private bool _isChargeHeld = false;
+
+	private Timer _frameBufferTimer;
 
 	public override void _Ready()
 	{
-
+		_frameBufferTimer = GetNode<Timer>("FrameBufferTimer");
 	}
 
 
@@ -57,8 +67,17 @@ public partial class CharacterController : CharacterBody2D
 				currentVelocity += GetGravity() * (float)delta * 2f;
 			}
 		}
+
+		if (Input.IsActionJustPressed("Jump"))
+		{
+			_isJumpPressed = true;
+
+			// Hold the jump input in the frame buffer
+			_frameBufferTimer.Start();
+		}
+
 		// Handle Jump
-		if (Input.IsActionJustPressed("Jump") && IsOnFloor())
+		if (_isJumpPressed && IsOnFloor())
 		{
 			currentVelocity.Y = JumpVelocity * PixelsPerMeter;
 			EmitSignal(SignalName.StartedJump);
@@ -69,5 +88,10 @@ public partial class CharacterController : CharacterBody2D
 		MoveAndSlide();
 	}
 
-	
+	public void OnFrameBufferTimeout()
+	{
+		_isJumpPressed = false;
+	}
 }
+
+
