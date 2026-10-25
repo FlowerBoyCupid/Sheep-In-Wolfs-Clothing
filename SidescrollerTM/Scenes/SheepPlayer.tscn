@@ -1,0 +1,836 @@
+[gd_scene format=3 uid="uid://drufds10pvx2m"]
+
+[ext_resource type="Script" uid="uid://c0exj7h4i4heh" path="res://Scripts/CharacterController.cs" id="1_p3pgs"]
+[ext_resource type="Texture2D" uid="uid://k3faipy6wgvg" path="res://Sprites (New)/Player/SheepIdle.png" id="2_qfxsk"]
+[ext_resource type="Texture2D" uid="uid://b5kirwuffpa83" path="res://Sprites (New)/Player/SheepCharge.png" id="2_riicm"]
+[ext_resource type="Texture2D" uid="uid://dsnntn0tygq8t" path="res://Sprites (New)/Player/SheepJump.png" id="3_rc3s7"]
+[ext_resource type="Texture2D" uid="uid://his8l4asmnfg" path="res://Sprites (New)/Player/SheepWalk.png" id="4_qfxsk"]
+[ext_resource type="Script" uid="uid://dx0r5dlbpc57l" path="res://Scripts/PlayerAnimationController.cs" id="6_riicm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktvqs"]
+size = Vector2(32, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bd04"]
+atlas = ExtResource("2_riicm")
+region = Rect2(2, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auh0w"]
+atlas = ExtResource("2_riicm")
+region = Rect2(34, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m07bo"]
+atlas = ExtResource("2_riicm")
+region = Rect2(66, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_liw3i"]
+atlas = ExtResource("2_riicm")
+region = Rect2(98, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtn8k"]
+atlas = ExtResource("2_riicm")
+region = Rect2(130, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_riicm"]
+atlas = ExtResource("2_qfxsk")
+region = Rect2(0, 0, 34, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwxoj"]
+atlas = ExtResource("2_qfxsk")
+region = Rect2(34, 0, 34, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1qtq"]
+atlas = ExtResource("3_rc3s7")
+region = Rect2(34, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwo2x"]
+atlas = ExtResource("3_rc3s7")
+region = Rect2(98, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5c0v"]
+atlas = ExtResource("3_rc3s7")
+region = Rect2(66, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4btnd"]
+atlas = ExtResource("3_rc3s7")
+region = Rect2(2, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbux3"]
+atlas = ExtResource("4_qfxsk")
+region = Rect2(1, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cki3g"]
+atlas = ExtResource("4_qfxsk")
+region = Rect2(33, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsig3"]
+atlas = ExtResource("4_qfxsk")
+region = Rect2(65, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h13lf"]
+atlas = ExtResource("4_qfxsk")
+region = Rect2(97, 0, 32, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j4fqr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bd04")
+}],
+"loop": 1,
+"name": &"ChargeReady",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auh0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m07bo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_liw3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtn8k")
+}],
+"loop": 1,
+"name": &"ChargeRun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_riicm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwxoj")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 1.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1qtq")
+}],
+"loop": 1,
+"name": &"JumpAscend",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwo2x")
+}],
+"loop": 1,
+"name": &"JumpDescend",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5c0v")
+}],
+"loop": 1,
+"name": &"JumpPeak",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4btnd")
+}],
+"loop": 1,
+"name": &"JumpReady",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbux3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cki3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsig3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h13lf")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_a5c0v"]
+resource_name = "ChargeReadyLeft"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"ChargeReady"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_4btnd"]
+resource_name = "ChargeReadyRight"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"ChargeReady"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ry64c"]
+resource_name = "ChargeStartLeft"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"ChargeReady"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_mbux3"]
+resource_name = "ChargeStartRight"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"ChargeReady"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_qfxsk"]
+resource_name = "IdleLeft"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_f1qtq"]
+resource_name = "IdleRight"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_cki3g"]
+resource_name = "JumpAscendLeft"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpAscend"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_tsig3"]
+resource_name = "JumpAscendRight"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpAscend"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_h13lf"]
+resource_name = "JumpDescendLeft"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpDescend"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_auh0w"]
+resource_name = "JumpDescendRight"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpDescend"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_m07bo"]
+resource_name = "JumpPeakLeft"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpPeak"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_liw3i"]
+resource_name = "JumpPeakRight"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpPeak"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gtn8k"]
+resource_name = "JumpReadyLeft"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpReady"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6bd04"]
+resource_name = "JumpReadyRight"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpReady"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_riicm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"JumpAscend"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_lwxoj"]
+resource_name = "WalkLeft"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_wwo2x"]
+resource_name = "WalkRight"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lwxoj"]
+_data = {
+&"ChargeReadyLeft": SubResource("Animation_a5c0v"),
+&"ChargeReadyRight": SubResource("Animation_4btnd"),
+&"ChargeStartLeft": SubResource("Animation_ry64c"),
+&"ChargeStartRight": SubResource("Animation_mbux3"),
+&"IdleLeft": SubResource("Animation_qfxsk"),
+&"IdleRight": SubResource("Animation_f1qtq"),
+&"JumpAscendLeft": SubResource("Animation_cki3g"),
+&"JumpAscendRight": SubResource("Animation_tsig3"),
+&"JumpDescendLeft": SubResource("Animation_h13lf"),
+&"JumpDescendRight": SubResource("Animation_auh0w"),
+&"JumpPeakLeft": SubResource("Animation_m07bo"),
+&"JumpPeakRight": SubResource("Animation_liw3i"),
+&"JumpReadyLeft": SubResource("Animation_gtn8k"),
+&"JumpReadyRight": SubResource("Animation_6bd04"),
+&"RESET": SubResource("Animation_riicm"),
+&"WalkLeft": SubResource("Animation_lwxoj"),
+&"WalkRight": SubResource("Animation_wwo2x")
+}
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_riicm"]
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_lwxoj"]
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_wwo2x"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_riicm"]
+animation = &"IdleLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lwxoj"]
+animation = &"IdleRight"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_f1qtq"]
+blend_mode = 2
+blend_point_0/node = SubResource("AnimationNodeAnimation_riicm")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"IdleLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_lwxoj")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"IdleRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a5c0v"]
+animation = &"JumpAscendLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4btnd"]
+animation = &"JumpAscendRight"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_a5c0v"]
+blend_mode = 2
+blend_point_0/node = SubResource("AnimationNodeAnimation_a5c0v")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"JumpAscendLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_4btnd")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"JumpAscendRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_auh0w"]
+animation = &"JumpDescendLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m07bo"]
+animation = &"JumpDescendRight"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_4btnd"]
+blend_mode = 2
+blend_point_0/node = SubResource("AnimationNodeAnimation_auh0w")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"JumpDescendLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_m07bo")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"JumpDescendRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mbux3"]
+animation = &"JumpPeakLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cki3g"]
+animation = &"JumpPeakRight"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_mbux3"]
+blend_mode = 2
+blend_point_0/node = SubResource("AnimationNodeAnimation_mbux3")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"JumpPeakLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_cki3g")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"JumpPeakRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f1qtq"]
+animation = &"JumpReadyLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wwo2x"]
+animation = &"JumpReadyRight"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_cki3g"]
+blend_mode = 2
+blend_point_0/node = SubResource("AnimationNodeAnimation_f1qtq")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"JumpReadyLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_wwo2x")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"JumpReadyRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tsig3"]
+animation = &"WalkLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h13lf"]
+animation = &"WalkRight"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_tsig3"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_tsig3")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"WalkLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_h13lf")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"WalkRight"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wwo2x"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h13lf"]
+advance_mode = 2
+advance_expression = "isJumping"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_riicm"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tsig3"]
+advance_mode = 2
+advance_expression = "-ymovementSpeed < FreefallThresholdVelocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_auh0w"]
+advance_mode = 2
+advance_expression = "ymovementSpeed > FreefallThresholdVelocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m07bo"]
+advance_mode = 2
+advance_expression = "xisMoving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_liw3i"]
+advance_mode = 2
+advance_expression = "!xisMoving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gtn8k"]
+advance_mode = 2
+advance_expression = "isJumping"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lwxoj"]
+advance_mode = 2
+advance_expression = "isGrounded
+!xisMoving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f1qtq"]
+advance_mode = 2
+advance_expression = "isGrounded
+xisMoving"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qfxsk"]
+states/ChargeReady/node = SubResource("AnimationNodeBlendSpace1D_riicm")
+states/ChargeReady/position = Vector2(894, 254)
+states/ChargeRun/node = SubResource("AnimationNodeBlendSpace1D_lwxoj")
+states/ChargeRun/position = Vector2(915, 347)
+states/ChargeStart/node = SubResource("AnimationNodeBlendSpace1D_wwo2x")
+states/ChargeStart/position = Vector2(700, 248)
+states/End/position = Vector2(1301, 100)
+states/Idle/node = SubResource("AnimationNodeBlendSpace1D_f1qtq")
+states/Idle/position = Vector2(325, 185)
+states/JumpAscend/node = SubResource("AnimationNodeBlendSpace1D_a5c0v")
+states/JumpAscend/position = Vector2(594, 25)
+states/JumpDescend/node = SubResource("AnimationNodeBlendSpace1D_4btnd")
+states/JumpDescend/position = Vector2(1036, 91)
+states/JumpPeak/node = SubResource("AnimationNodeBlendSpace1D_mbux3")
+states/JumpPeak/position = Vector2(815, 41)
+states/JumpReady/node = SubResource("AnimationNodeBlendSpace1D_cki3g")
+states/JumpReady/position = Vector2(386, 72)
+states/Start/position = Vector2(98, 185)
+states/Walk/node = SubResource("AnimationNodeBlendSpace1D_tsig3")
+states/Walk/position = Vector2(452, 254)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq")]
+graph_offset = Vector2(-219.04895, 0)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376 node_paths=PackedStringArray("_animationHandler")]
+collision_layer = 2
+collision_mask = 41
+script = ExtResource("1_p3pgs")
+_animationHandler = NodePath("AnimationTree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1871119982]
+position = Vector2(-1, -15.5)
+shape = SubResource("RectangleShape2D_ktvqs")
+
+[node name="BodySprite" type="AnimatedSprite2D" parent="." unique_id=121281737]
+sprite_frames = SubResource("SpriteFrames_j4fqr")
+animation = &"JumpAscend"
+autoplay = "Idle"
+offset = Vector2(0, -16)
+flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=352052382]
+libraries/ = SubResource("AnimationLibrary_lwxoj")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1785927096 node_paths=PackedStringArray("_playerController")]
+tree_root = SubResource("AnimationNodeStateMachine_qfxsk")
+anim_player = NodePath("../AnimationPlayer")
+parameters/ChargeReady/blend_position = 0.0
+parameters/ChargeRun/blend_position = 0.0
+parameters/ChargeStart/blend_position = 0.0
+parameters/Idle/blend_position = 0.0
+parameters/JumpAscend/blend_position = 0.0
+parameters/JumpDescend/blend_position = 0.0
+parameters/JumpPeak/blend_position = 0.0
+parameters/JumpReady/blend_position = 0.0
+parameters/Walk/blend_position = 0.0
+script = ExtResource("6_riicm")
+_playerController = NodePath("..")
