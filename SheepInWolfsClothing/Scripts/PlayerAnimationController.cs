@@ -19,16 +19,19 @@ public partial class PlayerAnimationController : AnimationTree
 	public bool isGrounded;
 
 	public bool isJumping;
+	public bool isCharging;
 
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _EnterTree()
 	{
 		_playerController.StartedJump += StartJump;
+		_playerController.StartedCharge += StartCharge;
 	}
 	public override void _ExitTree()
 	{
 		_playerController.StartedJump -= StartJump;
+		_playerController.StartedCharge -= StartCharge;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -58,5 +61,10 @@ public partial class PlayerAnimationController : AnimationTree
 	public void StartJump()
 	{
 		isJumping = true;
+	}
+
+	public void StartCharge()
+	{
+		isCharging = true;
 	}
 }

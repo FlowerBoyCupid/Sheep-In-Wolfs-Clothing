@@ -88,6 +88,7 @@ public partial class CharacterController : CharacterBody2D
 		MoveAndSlide();
 	}
 
+	// When frame buffer timer stops, input expires
 	public void OnFrameBufferTimeout()
 	{
 		_isJumpPressed = false;
