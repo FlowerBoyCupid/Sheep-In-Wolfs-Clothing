@@ -160,6 +160,7 @@ animations = [{
 
 [sub_resource type="Animation" id="Animation_a5c0v"]
 resource_name = "ChargeReadyLeft"
+length = 3.0000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -187,6 +188,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_4btnd"]
 resource_name = "ChargeReadyRight"
+length = 3.0000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -214,6 +216,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_ry64c"]
 resource_name = "ChargeStartLeft"
+length = 3.0000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -241,6 +244,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_mbux3"]
 resource_name = "ChargeStartRight"
+length = 3.0000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -640,11 +644,37 @@ _data = {
 &"WalkRight": SubResource("Animation_wwo2x")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6bd04"]
+animation = &"ChargeReadyLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ry64c"]
+animation = &"ChargeReadyRight"
+
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_riicm"]
+blend_mode = 2
+blend_point_0/node = SubResource("AnimationNodeAnimation_6bd04")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"ChargeReadyLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_ry64c")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"ChargeReadyRight"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_lwxoj"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_liw3i"]
+animation = &"ChargeStartLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gtn8k"]
+animation = &"ChargeStartRight"
+
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_wwo2x"]
+blend_mode = 2
+blend_point_0/node = SubResource("AnimationNodeAnimation_liw3i")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"ChargeStartLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_gtn8k")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"ChargeStartRight"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_riicm"]
 animation = &"IdleLeft"
@@ -786,29 +816,54 @@ advance_mode = 2
 advance_expression = "isGrounded
 isxMoving"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6bd04"]
+advance_mode = 2
+advance_expression = "isCharging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mbux3"]
+advance_mode = 2
+advance_expression = "!isCharging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cki3g"]
+advance_mode = 2
+advance_expression = "isCharging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ry64c"]
+advance_mode = 2
+advance_expression = "!isCharging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qv8p0"]
+advance_mode = 0
+advance_expression = "!isCharging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sr4h7"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "isCharging"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qfxsk"]
 states/ChargeReady/node = SubResource("AnimationNodeBlendSpace1D_riicm")
-states/ChargeReady/position = Vector2(894, 254)
+states/ChargeReady/position = Vector2(559, 462)
 states/ChargeRun/node = SubResource("AnimationNodeBlendSpace1D_lwxoj")
 states/ChargeRun/position = Vector2(915, 347)
 states/ChargeStart/node = SubResource("AnimationNodeBlendSpace1D_wwo2x")
-states/ChargeStart/position = Vector2(270, 324)
-states/End/position = Vector2(1301, 100)
+states/ChargeStart/position = Vector2(180, 442)
+states/End/position = Vector2(1301, 99)
 states/Idle/node = SubResource("AnimationNodeBlendSpace1D_f1qtq")
 states/Idle/position = Vector2(322, 185)
 states/JumpAscend/node = SubResource("AnimationNodeBlendSpace1D_a5c0v")
-states/JumpAscend/position = Vector2(594, 25)
+states/JumpAscend/position = Vector2(633, 23)
 states/JumpDescend/node = SubResource("AnimationNodeBlendSpace1D_4btnd")
-states/JumpDescend/position = Vector2(1036, 91)
+states/JumpDescend/position = Vector2(1059, 171)
 states/JumpPeak/node = SubResource("AnimationNodeBlendSpace1D_mbux3")
 states/JumpPeak/position = Vector2(815, 41)
 states/JumpReady/node = SubResource("AnimationNodeBlendSpace1D_cki3g")
-states/JumpReady/position = Vector2(386, 72)
+states/JumpReady/position = Vector2(452, 48)
 states/Start/position = Vector2(98, 185)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_tsig3")
 states/Walk/position = Vector2(452, 254)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd")]
-graph_offset = Vector2(123.91516, 0)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_6bd04"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_mbux3"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_ry64c"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_sr4h7")]
+graph_offset = Vector2(-45.766563, 161.15459)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376 node_paths=PackedStringArray("_animationHandler")]
 collision_layer = 2
@@ -845,7 +900,11 @@ parameters/Walk/blend_position = 0.0
 script = ExtResource("6_riicm")
 _playerController = NodePath("..")
 
-[node name="FrameBufferTimer" type="Timer" parent="." unique_id=1097810955]
+[node name="ChargeFrameBufferTimer" type="Timer" parent="." unique_id=1475542879]
 wait_time = 0.15
 
-[connection signal="timeout" from="FrameBufferTimer" to="." method="OnFrameBufferTimeout"]
+[node name="JumpFrameBufferTimer" type="Timer" parent="." unique_id=1097810955]
+wait_time = 0.15
+
+[connection signal="timeout" from="ChargeFrameBufferTimer" to="." method="OnChargeFrameBufferTimeout"]
+[connection signal="timeout" from="JumpFrameBufferTimer" to="." method="OnJumpFrameBufferTimeout"]

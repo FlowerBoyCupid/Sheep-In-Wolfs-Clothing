@@ -321,6 +321,7 @@ position = Vector2(-51, -76)
 [node name="RightPortal" type="Node2D" parent="Portals" unique_id=1726562220 node_paths=PackedStringArray("LoadZone", "SpawnPoint")]
 position = Vector2(871, 20)
 script = ExtResource("7_81ygx")
+ConnectedScene = "res://Scenes/Gym.tscn"
 LoadZone = NodePath("Area2D")
 SpawnPoint = NodePath("SpawnLocation")
 

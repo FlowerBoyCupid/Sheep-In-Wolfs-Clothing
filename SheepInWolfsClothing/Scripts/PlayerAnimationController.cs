@@ -19,7 +19,7 @@ public partial class PlayerAnimationController : AnimationTree
 	public bool isGrounded;
 
 	public bool isJumping;
-	public bool isCharging;
+	public bool isCharging = false;
 
 
 	// Called when the node enters the scene tree for the first time.
@@ -27,11 +27,13 @@ public partial class PlayerAnimationController : AnimationTree
 	{
 		_playerController.StartedJump += StartJump;
 		_playerController.StartedCharge += StartCharge;
+		_playerController.ReleasedCharge += ReleaseCharge;
 	}
 	public override void _ExitTree()
 	{
 		_playerController.StartedJump -= StartJump;
 		_playerController.StartedCharge -= StartCharge;
+		_playerController.ReleasedCharge -= ReleaseCharge;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -48,6 +50,9 @@ public partial class PlayerAnimationController : AnimationTree
 			this.Set("parameters/JumpAscend/blend_position", _playerController.Velocity.Normalized().X);
 			this.Set("parameters/JumpPeak/blend_position", _playerController.Velocity.Normalized().X);
 			this.Set("parameters/JumpDescend/blend_position", _playerController.Velocity.Normalized().X);
+			this.Set("parameters/ChargeStart/blend_position", _playerController.Velocity.Normalized().X);
+			this.Set("parameters/ChargeReady/blend_position", _playerController.Velocity.Normalized().X);
+			this.Set("parameters/ChargeRun/blend_position", _playerController.Velocity.Normalized().X);
 		}
 
 		isGrounded = _playerController.IsOnFloor();
@@ -66,5 +71,10 @@ public partial class PlayerAnimationController : AnimationTree
 	public void StartCharge()
 	{
 		isCharging = true;
+	}
+
+	public void ReleaseCharge()
+	{
+		isCharging = false;
 	}
 }

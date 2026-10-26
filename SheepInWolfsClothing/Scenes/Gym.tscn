@@ -249,7 +249,7 @@ size = Vector2(20, 86.5)
 script = ExtResource("1_rkuwk")
 CameraZone = NodePath("CameraZone")
 ZoneBoundary = NodePath("CameraZone")
-ZonePortals = [NodePath("Portals/SpawnPortal"), NodePath("")]
+ZonePortals = [NodePath("Portals/SpawnPortal"), null]
 
 [node name="CameraZone" type="Area2D" parent="." unique_id=685852318]
 position = Vector2(907.25, 1389)
