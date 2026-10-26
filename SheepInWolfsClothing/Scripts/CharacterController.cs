@@ -1,5 +1,5 @@
 // Modified 10/26/26
-// v 0.1.0.0
+// v 0.1.1.0
 
 using Godot;
 using System;
@@ -26,9 +26,18 @@ public partial class CharacterController : CharacterBody2D
 
 	public const float PixelsPerMeter = 16;
 	public const float MHorizonalSpeed = 10f;
-	public const float ChargeHorizontalSpeed = 20f;
 	public const float JumpVelocity = -25f;
-	private const float ChargeJumpVelocity = -35f;
+
+	public const float ChargeInitialOffset = 2.5f;
+
+	public const float MaxChargeJumpVelocity = -35f;
+	public const float MaxChargeHorizontalVelocity = 20f;
+
+	public const float ChargeAcceleration = .05f;
+	public const float ChargeJumpAcceleration = .05f;
+
+	private float _currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
+	private float _currentChargeJumpVelocity = JumpVelocity - ChargeInitialOffset;
 
 	private float _horizontalDirection = 0f;
 	private float _facingDirection = -1f;
@@ -76,7 +85,15 @@ public partial class CharacterController : CharacterBody2D
 			currentVelocity.X = _horizontalDirection * PixelsPerMeter * MHorizonalSpeed;
 		}
 		else
-			currentVelocity.X = _facingDirection * PixelsPerMeter * ChargeHorizontalSpeed;
+		{
+			if (_currentChargeHorizontalVelocity < MaxChargeHorizontalVelocity)
+				_currentChargeHorizontalVelocity += ChargeAcceleration;
+			
+			if (_currentChargeJumpVelocity < MaxChargeJumpVelocity)
+				_currentChargeJumpVelocity += ChargeJumpAcceleration;
+
+			currentVelocity.X = _facingDirection * PixelsPerMeter * _currentChargeHorizontalVelocity;
+		}
 
 		// Add the gravity.
 		if (!IsOnFloor())
@@ -129,7 +146,7 @@ public partial class CharacterController : CharacterBody2D
 			if (!isCharging)
 				currentVelocity.Y = JumpVelocity * PixelsPerMeter;
 			else
-				currentVelocity.Y = ChargeJumpVelocity * PixelsPerMeter;
+				currentVelocity.Y = _currentChargeHorizontalVelocity * PixelsPerMeter;
 
 			EmitSignal(SignalName.StartedJump);
 		}
@@ -149,11 +166,15 @@ public partial class CharacterController : CharacterBody2D
 		{	
 			isCharging = false;
 
+			_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
+
 			EmitSignal(SignalName.StoppedChargeRun);
 		}
 
 		if (!_movementLocked)
 			MoveAndSlide();
+		
+		GD.Print(Velocity);
 	}
 
 	// When frame buffer timer stops, input expires
