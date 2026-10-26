@@ -13,7 +13,7 @@ _loadManager = NodePath("LoadingManager")
 _zonesContainer = NodePath("LevelScenes")
 _playerController = NodePath("CharacterBody2D")
 _cameraController = NodePath("MainCamera")
-_startingSceneName = "Scenes/LevelOne.tscn"
+_startingSceneName = "Scenes/Gym.tscn"
 
 [node name="LevelScenes" type="Node2D" parent="." unique_id=889528788]
 
