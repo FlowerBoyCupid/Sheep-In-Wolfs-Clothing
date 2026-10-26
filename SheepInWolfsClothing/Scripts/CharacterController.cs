@@ -1,4 +1,4 @@
-// Modified 10/25/26
+// Modified 10/26/26
 // v 0.1.0.0
 
 using Godot;
@@ -18,6 +18,9 @@ public partial class CharacterController : CharacterBody2D
 	[Signal]
 	public delegate void ReleasedChargeEventHandler();
 
+	[Signal]
+	public delegate void StoppedChargeRunEventHandler();
+
 	[Export]
 	private PlayerAnimationController _animationHandler;
 
@@ -25,14 +28,21 @@ public partial class CharacterController : CharacterBody2D
 	public const float MHorizonalSpeed = 10f;
 	public const float ChargeHorizontalSpeed = 20f;
 	public const float JumpVelocity = -25f;
+	private const float ChargeJumpVelocity = -35f;
+
+	private float _horizontalDirection = 0f;
+	private float _facingDirection = -1f;
 
 	private bool _isJumpPressed = false;
 	private bool _isChargePressed = false;
 	
 	private bool _movementLocked = false;
 
+	public bool isCharging {get; private set;}
+
 	private Timer _jumpFrameBufferTimer;
 	private Timer _chargeFrameBufferTimer;
+	private Timer _chargeDelayTimer;
 
 	public override void _Ready()
 	{
@@ -46,19 +56,27 @@ public partial class CharacterController : CharacterBody2D
 		Vector2 previousVelocity = this.Velocity;
 		Vector2 currentVelocity = new Vector2(0, previousVelocity.Y);
 
-		// Movement
-		float horizontalDirection = 0;
+		if (_horizontalDirection != 0)
+			_facingDirection = _horizontalDirection;
 
-		if (Input.IsActionPressed("MoveRight"))
+		// Movement if not charging
+		if (!isCharging)
 		{
-			horizontalDirection += 1;
+			_horizontalDirection = 0;
+
+			if (Input.IsActionPressed("MoveRight"))
+			{
+				_horizontalDirection += 1;
+			}
+			if (Input.IsActionPressed("MoveLeft"))
+			{
+				_horizontalDirection -= 1;
+			}
+
+			currentVelocity.X = _horizontalDirection * PixelsPerMeter * MHorizonalSpeed;
 		}
-		if (Input.IsActionPressed("MoveLeft"))
-		{
-			horizontalDirection -= 1;
-		}
-		
-		currentVelocity.X = horizontalDirection * PixelsPerMeter * MHorizonalSpeed;
+		else
+			currentVelocity.X = _facingDirection * PixelsPerMeter * ChargeHorizontalSpeed;
 
 		// Add the gravity.
 		if (!IsOnFloor())
@@ -108,7 +126,11 @@ public partial class CharacterController : CharacterBody2D
 		// Handle Jump
 		if (_isJumpPressed && IsOnFloor() && !_movementLocked)
 		{
-			currentVelocity.Y = JumpVelocity * PixelsPerMeter;
+			if (!isCharging)
+				currentVelocity.Y = JumpVelocity * PixelsPerMeter;
+			else
+				currentVelocity.Y = ChargeJumpVelocity * PixelsPerMeter;
+
 			EmitSignal(SignalName.StartedJump);
 		}
 
@@ -118,8 +140,17 @@ public partial class CharacterController : CharacterBody2D
 			_movementLocked = true;
 			EmitSignal(SignalName.StartedCharge);
 		}
-
+		
 		Velocity = currentVelocity;
+
+		// If lost velocity (by colliding with a wall), cancel charge
+		// Timer prevents charge from immediately being cancelled
+		if (IsOnWall())
+		{	
+			isCharging = false;
+
+			EmitSignal(SignalName.StoppedChargeRun);
+		}
 
 		if (!_movementLocked)
 			MoveAndSlide();
@@ -134,6 +165,11 @@ public partial class CharacterController : CharacterBody2D
 	public void OnChargeFrameBufferTimeout()
 	{
 		_isChargePressed = false;
+	}
+
+	public void StartChargeRun()
+	{
+		isCharging = true;
 	}
 }
 

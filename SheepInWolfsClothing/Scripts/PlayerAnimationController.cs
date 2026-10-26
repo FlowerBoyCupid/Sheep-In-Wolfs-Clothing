@@ -1,4 +1,4 @@
-// Modified 10/25/26
+// Modified 10/26/26
 
 using Godot;
 using System;
@@ -20,6 +20,8 @@ public partial class PlayerAnimationController : AnimationTree
 
 	public bool isJumping;
 	public bool isCharging = false;
+	public bool isChargingStopped = false; 
+	public bool isChargeRunning = false;
 
 
 	// Called when the node enters the scene tree for the first time.
@@ -28,12 +30,14 @@ public partial class PlayerAnimationController : AnimationTree
 		_playerController.StartedJump += StartJump;
 		_playerController.StartedCharge += StartCharge;
 		_playerController.ReleasedCharge += ReleaseCharge;
+		_playerController.StoppedChargeRun += StopCharge;
 	}
 	public override void _ExitTree()
 	{
 		_playerController.StartedJump -= StartJump;
 		_playerController.StartedCharge -= StartCharge;
 		_playerController.ReleasedCharge -= ReleaseCharge;
+		_playerController.StoppedChargeRun -= StopCharge;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -41,6 +45,8 @@ public partial class PlayerAnimationController : AnimationTree
 	{
 		xisMoving = _playerController.Velocity.X != 0;
 		ymovementSpeed = _playerController.Velocity.Y;
+
+		isChargeRunning = _playerController.isCharging;
 
 		if (xisMoving)
 		{
@@ -60,6 +66,7 @@ public partial class PlayerAnimationController : AnimationTree
 		if (isGrounded)
 		{
 			isJumping = false;
+			isChargingStopped = false;
 		}
 	}
 
@@ -76,5 +83,10 @@ public partial class PlayerAnimationController : AnimationTree
 	public void ReleaseCharge()
 	{
 		isCharging = false;
+	}
+
+	public void StopCharge()
+	{
+		isChargingStopped = true;
 	}
 }

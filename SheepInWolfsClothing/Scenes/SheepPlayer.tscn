@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://drufds10pvx2m"]
 
 [ext_resource type="Script" uid="uid://c0exj7h4i4heh" path="res://Scripts/CharacterController.cs" id="1_p3pgs"]
+[ext_resource type="Texture2D" uid="uid://76or5i6uk65d" path="res://Sprites (New)/Player/SheepChargeReady.png" id="2_lwxoj"]
 [ext_resource type="Texture2D" uid="uid://k3faipy6wgvg" path="res://Sprites (New)/Player/SheepIdle.png" id="2_qfxsk"]
 [ext_resource type="Texture2D" uid="uid://b5kirwuffpa83" path="res://Sprites (New)/Player/SheepCharge.png" id="2_riicm"]
 [ext_resource type="Texture2D" uid="uid://dsnntn0tygq8t" path="res://Sprites (New)/Player/SheepJump.png" id="3_rc3s7"]
@@ -9,10 +10,6 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ktvqs"]
 size = Vector2(32, 31)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6bd04"]
-atlas = ExtResource("2_riicm")
-region = Rect2(2, 0, 32, 36)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_auh0w"]
 atlas = ExtResource("2_riicm")
@@ -29,6 +26,10 @@ region = Rect2(98, 0, 32, 36)
 [sub_resource type="AtlasTexture" id="AtlasTexture_gtn8k"]
 atlas = ExtResource("2_riicm")
 region = Rect2(130, 0, 32, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bd04"]
+atlas = ExtResource("2_riicm")
+region = Rect2(2, 0, 32, 36)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_riicm"]
 atlas = ExtResource("2_qfxsk")
@@ -74,7 +75,7 @@ region = Rect2(97, 0, 32, 36)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6bd04")
+"texture": ExtResource("2_lwxoj")
 }],
 "loop": 1,
 "name": &"ChargeReady",
@@ -95,6 +96,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"ChargeRun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bd04")
+}],
+"loop": 1,
+"name": &"ChargeStart",
 "speed": 5.0
 }, {
 "frames": [{
@@ -214,9 +223,9 @@ tracks/1/keys = {
 "values": [false]
 }
 
-[sub_resource type="Animation" id="Animation_ry64c"]
-resource_name = "ChargeStartLeft"
-length = 3.0000000000000004
+[sub_resource type="Animation" id="Animation_sr4h7"]
+resource_name = "ChargeRunLeft"
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -227,7 +236,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"ChargeReady"]
+"values": [&"ChargeRun"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -241,10 +250,35 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"StartChargeRun"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
 
-[sub_resource type="Animation" id="Animation_mbux3"]
-resource_name = "ChargeStartRight"
-length = 3.0000000000000004
+[sub_resource type="Animation" id="Animation_qv8p0"]
+resource_name = "ChargeRunRight"
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -255,7 +289,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"ChargeReady"]
+"values": [&"ChargeRun"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -268,6 +302,87 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"StartChargeRun"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_ry64c"]
+resource_name = "ChargeStartLeft"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"ChargeStart"]
+}
+
+[sub_resource type="Animation" id="Animation_mbux3"]
+resource_name = "ChargeStartRight"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"ChargeStart"]
 }
 
 [sub_resource type="Animation" id="Animation_qfxsk"]
@@ -627,6 +742,8 @@ tracks/1/keys = {
 _data = {
 &"ChargeReadyLeft": SubResource("Animation_a5c0v"),
 &"ChargeReadyRight": SubResource("Animation_4btnd"),
+&"ChargeRunLeft": SubResource("Animation_sr4h7"),
+&"ChargeRunRight": SubResource("Animation_qv8p0"),
 &"ChargeStartLeft": SubResource("Animation_ry64c"),
 &"ChargeStartRight": SubResource("Animation_mbux3"),
 &"IdleLeft": SubResource("Animation_qfxsk"),
@@ -659,7 +776,19 @@ blend_point_1/node = SubResource("AnimationNodeAnimation_ry64c")
 blend_point_1/pos = 1.0
 blend_point_1/name = &"ChargeReadyRight"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sr4h7"]
+animation = &"ChargeRunLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qv8p0"]
+animation = &"ChargeRunRight"
+
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_lwxoj"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_sr4h7")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"ChargeRunLeft"
+blend_point_1/node = SubResource("AnimationNodeAnimation_qv8p0")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"ChargeRunRight"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_liw3i"]
 animation = &"ChargeStartLeft"
@@ -833,7 +962,7 @@ advance_mode = 2
 advance_expression = "!isCharging"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qv8p0"]
-advance_mode = 0
+advance_mode = 2
 advance_expression = "!isCharging"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sr4h7"]
@@ -841,9 +970,25 @@ switch_mode = 2
 advance_mode = 2
 advance_expression = "isCharging"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2aw7e"]
+advance_mode = 2
+advance_expression = "isChargingStopped"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n8uq3"]
+advance_mode = 2
+advance_expression = "isJumping"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fo6gq"]
+advance_mode = 2
+advance_expression = "isChargeRunning"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w63vb"]
+advance_mode = 2
+advance_expression = "isChargeRunning"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qfxsk"]
 states/ChargeReady/node = SubResource("AnimationNodeBlendSpace1D_riicm")
-states/ChargeReady/position = Vector2(559, 462)
+states/ChargeReady/position = Vector2(559, 461)
 states/ChargeRun/node = SubResource("AnimationNodeBlendSpace1D_lwxoj")
 states/ChargeRun/position = Vector2(915, 347)
 states/ChargeStart/node = SubResource("AnimationNodeBlendSpace1D_wwo2x")
@@ -862,8 +1007,8 @@ states/JumpReady/position = Vector2(452, 48)
 states/Start/position = Vector2(98, 185)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_tsig3")
 states/Walk/position = Vector2(452, 254)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_6bd04"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_mbux3"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_ry64c"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_sr4h7")]
-graph_offset = Vector2(-45.766563, 161.15459)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_6bd04"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_mbux3"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_ry64c"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_sr4h7"), "ChargeRun", "Idle", SubResource("AnimationNodeStateMachineTransition_2aw7e"), "ChargeRun", "JumpReady", SubResource("AnimationNodeStateMachineTransition_n8uq3"), "JumpPeak", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_fo6gq"), "JumpDescend", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_w63vb")]
+graph_offset = Vector2(123.794464, 14.110245)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376 node_paths=PackedStringArray("_animationHandler")]
 collision_layer = 2
