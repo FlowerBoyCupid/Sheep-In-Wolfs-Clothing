@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://onig4ljw5a7m"]
+
+[ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_211g1"]
+
+[node name="CreditsMenu" type="Control" unique_id=1113627153]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1268388902]
+layout_mode = 0
+offset_right = 318.0
+offset_bottom = 51.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=761813188]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ScrollContainer/VBoxContainer" unique_id=1686819095]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_211g1")
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1208824877]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1489333616]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1443390510]
+layout_mode = 2
+
+[node name="Button4" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1559084700]
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1742638434]
+layout_mode = 2
+
+[node name="Button6" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1843656735]
+layout_mode = 2
+
+[node name="Button7" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=497392724]
+layout_mode = 2
+
+[node name="Button8" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=738167301]
+layout_mode = 2
+
+[node name="Button9" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1887041626]
+layout_mode = 2
+
+[node name="Button10" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=849780829]
+layout_mode = 2
+
+[node name="Button11" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=328024494]
+layout_mode = 2
+
+[node name="Button12" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1213575384]
+layout_mode = 2

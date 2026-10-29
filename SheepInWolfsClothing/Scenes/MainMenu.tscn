@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://c2yy5rc3eyo0"]
+
+[ext_resource type="Script" uid="uid://bnf0vlsjcep1f" path="res://Scripts/MainMenu.cs" id="1_8saeu"]
+[ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_853f1"]
+[ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="2_8saeu"]
+
+[node name="Main Menu" type="Control" unique_id=278496631]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8saeu")
+_mainGamePathName = "res://Scenes/MainGame.tscn"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=579273460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=800123039]
+layout_mode = 2
+texture = ExtResource("1_853f1")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect" unique_id=1355680946]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme = ExtResource("2_8saeu")
+text = "Sheep in Wolf's Clothing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=2002998639]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.65000004
+anchor_right = 0.7
+anchor_bottom = 0.86
+offset_left = 69.0
+offset_top = -7.800003
+offset_right = 69.0
+offset_bottom = -7.800003
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_8saeu")
+theme_override_font_sizes/font_size = 10
+text = "Exit"
+
+[node name="PlayButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=144271288]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.65000004
+anchor_right = 0.7
+anchor_bottom = 0.86
+offset_left = -84.0
+offset_top = -91.8
+offset_right = -84.0
+offset_bottom = -91.8
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_8saeu")
+theme_override_font_sizes/font_size = 10
+text = "Play"
+
+[node name="AudioSettingsButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=333492079]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.65000004
+anchor_right = 0.7
+anchor_bottom = 0.86
+offset_left = 72.0
+offset_top = -90.8
+offset_right = 72.0
+offset_bottom = -90.8
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_8saeu")
+theme_override_font_sizes/font_size = 10
+text = "Audio Settings"
+
+[node name="CreditsButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=91888757]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.65000004
+anchor_right = 0.7
+anchor_bottom = 0.86
+offset_left = -83.0
+offset_top = -5.800003
+offset_right = -83.0
+offset_bottom = -5.800003
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_8saeu")
+theme_override_font_sizes/font_size = 10
+text = "Credits"
+
+[connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/PlayButton" to="." method="OnPlayButtonPressed"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/AudioSettingsButton" to="." method="OnAudioSettingsButtonPressed"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/CreditsButton" to="." method="OnCreditsButtonPressed"]

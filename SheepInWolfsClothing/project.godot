@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Sheep In Wolf's Clothing"
-run/main_scene="uid://dnx1g4k08mlry"
+run/main_scene="uid://c2yy5rc3eyo0"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -1,24 +1,28 @@
 [gd_scene format=3 uid="uid://bp7a0ajloadwg"]
 
 [ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_8uhfr"]
+[ext_resource type="Script" uid="uid://b0h5mjvtvjr5v" path="res://Scripts/PauseHandler.cs" id="1_cjlot"]
 [ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="2_cjlot"]
 
 [node name="PauseScreen" type="Control" unique_id=1281134978]
 process_mode = 2
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -163.0
-offset_bottom = -105.0
+anchor_right = 0.49100003
+anchor_bottom = 0.41700003
+offset_left = 81.0
+offset_top = 41.0
+offset_right = 80.87999
+offset_bottom = 40.939995
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_cjlot")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=748431423]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -43,15 +47,38 @@ text = "Paused"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="MarginContainer/NinePatchRect" unique_id=1247490632]
+[node name="ExitButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=1915229843]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
 anchor_top = 0.65000004
 anchor_right = 0.7
 anchor_bottom = 0.86
+offset_left = -3.1000023
+offset_top = 0.44999695
+offset_right = -3.0999985
+offset_bottom = 0.44999695
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_cjlot")
+theme_override_font_sizes/font_size = 10
+text = "Exit"
+
+[node name="MainMenuButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=1247490632]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.65000004
+anchor_right = 0.7
+anchor_bottom = 0.86
+offset_left = -4.100006
+offset_top = -30.550003
+offset_right = -4.100006
+offset_bottom = -30.550003
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("2_cjlot")
 theme_override_font_sizes/font_size = 10
 text = "Main Menu"
+
+[connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]
