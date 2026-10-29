@@ -1,8 +1,14 @@
-// Modified 10/26/26
-// v 0.1.1.0
+// Modified 10/29/26
+// v 0.2.0.0
+// Previous: v 0.1.1.0
 
 using Godot;
 using System;
+using System.Net;
+using System.Numerics;
+using System.Reflection.Emit;
+using System.Reflection.Metadata;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
 public partial class CharacterController : CharacterBody2D
@@ -23,6 +29,8 @@ public partial class CharacterController : CharacterBody2D
 
 	[Export]
 	private PlayerAnimationController _animationHandler;
+	[Export]
+	private GameManager _gameManager;
 
 	public const float PixelsPerMeter = 16;
 	public const float MHorizonalSpeed = 10f;
@@ -51,22 +59,25 @@ public partial class CharacterController : CharacterBody2D
 
 	private Timer _jumpFrameBufferTimer;
 	private Timer _chargeFrameBufferTimer;
-	private Timer _chargeDelayTimer;
+
+	private ShapeCast2D _playerRaycast;
+
+	private AnimatedSprite2D _playerSprite;
+
 
 	public override void _Ready()
 	{
 		_jumpFrameBufferTimer = GetNode<Timer>("JumpFrameBufferTimer");
 		_chargeFrameBufferTimer = GetNode<Timer>("ChargeFrameBufferTimer");
+		_playerRaycast = GetNode<ShapeCast2D>("ShapeCast2D");
+		_playerSprite = GetNode<AnimatedSprite2D>("BodySprite");
 	}
-
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector2 previousVelocity = this.Velocity;
-		Vector2 currentVelocity = new Vector2(0, previousVelocity.Y);
-
-		if (_horizontalDirection != 0)
-			_facingDirection = _horizontalDirection;
+		// Godot yelled me unless I did this????
+		Godot.Vector2 previousVelocity = this.Velocity;
+		Godot.Vector2 currentVelocity = new Godot.Vector2(0, previousVelocity.Y);
 
 		// Movement if not charging
 		if (!isCharging)
@@ -74,13 +85,9 @@ public partial class CharacterController : CharacterBody2D
 			_horizontalDirection = 0;
 
 			if (Input.IsActionPressed("MoveRight"))
-			{
 				_horizontalDirection += 1;
-			}
 			if (Input.IsActionPressed("MoveLeft"))
-			{
 				_horizontalDirection -= 1;
-			}
 
 			currentVelocity.X = _horizontalDirection * PixelsPerMeter * MHorizonalSpeed;
 		}
@@ -89,11 +96,25 @@ public partial class CharacterController : CharacterBody2D
 			if (_currentChargeHorizontalVelocity < MaxChargeHorizontalVelocity)
 				_currentChargeHorizontalVelocity += ChargeAcceleration;
 			
-			if (_currentChargeJumpVelocity < MaxChargeJumpVelocity)
-				_currentChargeJumpVelocity += ChargeJumpAcceleration;
+			if (_currentChargeJumpVelocity > MaxChargeJumpVelocity)
+				_currentChargeJumpVelocity -= ChargeJumpAcceleration;
 
 			currentVelocity.X = _facingDirection * PixelsPerMeter * _currentChargeHorizontalVelocity;
 		}
+
+		
+		if (_playerSprite.FlipH)
+		{
+			_playerRaycast.Rotation = Math.Abs(_playerRaycast.Rotation);
+			//_playerBreakableBox.RotationDegrees = 0;
+		}
+		else
+		{
+			_playerRaycast.Rotation = -(Math.Abs(_playerRaycast.Rotation));
+			//_playerBreakableBox.RotationDegrees = 180;
+		}
+
+		CheckForRaycast();
 
 		// Add the gravity.
 		if (!IsOnFloor())
@@ -146,7 +167,7 @@ public partial class CharacterController : CharacterBody2D
 			if (!isCharging)
 				currentVelocity.Y = JumpVelocity * PixelsPerMeter;
 			else
-				currentVelocity.Y = _currentChargeHorizontalVelocity * PixelsPerMeter;
+				currentVelocity.Y = _currentChargeJumpVelocity * PixelsPerMeter;
 
 			EmitSignal(SignalName.StartedJump);
 		}
@@ -172,9 +193,93 @@ public partial class CharacterController : CharacterBody2D
 		}
 
 		if (!_movementLocked)
+		{
 			MoveAndSlide();
-		
-		GD.Print(Velocity);
+		}
+
+		CheckForCollision();
+	}
+
+	private void CheckForCollision()
+	{
+		// https://docs.godotengine.org/en/stable/classes/class_kinematiccollision2d.html
+		// Date Accessed: 10/29/26
+		var collider = GetLastSlideCollision().GetCollider();
+
+		if (collider != null && collider.IsClass("TileMapLayer"))
+		{
+			TileMapLayer tileMapLayer = (TileMapLayer) collider;
+
+			Vector2I cellLocation = tileMapLayer.LocalToMap(GetLastSlideCollision().GetPosition());
+
+			TileData currentTile = tileMapLayer.GetCellTileData(cellLocation);
+				
+			// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
+			// Date Accessed: 10/28/26
+			if ((bool) currentTile.GetCustomData("danger"))
+			{
+				Visible = false;
+				// Reload the current level if danger encountered
+				GetTree().ReloadCurrentScene();
+			}
+		}
+	}
+
+	//! Might be better as an area 2D
+	private void CheckForRaycast()
+	{
+		// Raycast2D Node: https://docs.godotengine.org/en/stable/classes/class_raycast2d.html#class-raycast2d
+		// Date Accessed: 10/28/26
+
+		// Shapecast2D Node: https://docs.godotengine.org/en/3.6/classes/class_shapecast.html
+		// Date Accessed: 10/29/26 (Thought this would be more flexibe)
+
+		// Idea for raycast tile detection approach: https://www.reddit.com/r/godot/comments/ed09de/is_there_a_way_to_raycast_to_a_tilemap/
+		// Author: u/soenke amd u/NutSpreadMan
+		// Date Accessed: October 28 2026
+
+		int collisionCount = _playerRaycast.GetCollisionCount();
+
+		if (collisionCount == 0)
+			return;
+
+		// If raycast is colliding
+		for (int n = 0; n < collisionCount; n++)
+		{
+			// By a bit of tinkering, I was able to find out variables can be stored as nondescript vars
+			// that retain their unique class data (neat!)
+			var collider = _playerRaycast.GetCollider(n);
+
+			// Is Class: https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-is-class
+			// Date Accesssed: 10/28/26
+			if (collider != null && collider.IsClass("TileMapLayer"))
+			{
+				TileMapLayer tileMapLayer = (TileMapLayer) collider;
+
+				// TileMapLayer functions: https://docs.godotengine.org/en/stable/classes/class_tilemaplayer.html
+				// Date Accessed: 10/28/26
+
+				Vector2I cellLocation = tileMapLayer.LocalToMap(_playerRaycast.GetCollisionPoint(n));
+				
+				// For some reason cell location is off by one when raycasting to the left
+				if (_playerSprite.FlipH)
+					cellLocation -= new Vector2I(1, 0);
+				
+				//GD.Print(_currentChargeHorizontalVelocity);
+
+				TileData currentTile = tileMapLayer.GetCellTileData(cellLocation);
+				
+				// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
+				// Date Accessed: 10/28/26
+				if ((bool) currentTile.GetCustomData("breakable") && _currentChargeHorizontalVelocity >= MaxChargeHorizontalVelocity)
+				{
+					tileMapLayer.EraseCell(cellLocation);
+
+					// Erase cell above as well
+					tileMapLayer.EraseCell(cellLocation - new Vector2I(0, 1));
+				}
+			}
+		}
 	}
 
 	// When frame buffer timer stops, input expires
@@ -188,6 +293,9 @@ public partial class CharacterController : CharacterBody2D
 		_isChargePressed = false;
 	}
 
+	// Called via animation: https://www.reddit.com/r/godot/comments/dccx3e/calling_functions_in_animations/
+	// Author: u/golddotasksquestions
+	// Date Accessed: 10/28/26
 	public void StartChargeRun()
 	{
 		isCharging = true;

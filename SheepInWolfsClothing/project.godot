@@ -26,6 +26,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="Sidescroller TM"
 
+[global_group]
+
+Tilemap=""
+
 [input]
 
 ui_accept={

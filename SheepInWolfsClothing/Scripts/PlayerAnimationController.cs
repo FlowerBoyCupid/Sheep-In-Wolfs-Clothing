@@ -1,4 +1,5 @@
 // Modified 10/26/26
+// v 0.2.0.0
 
 using Godot;
 using System;
@@ -11,8 +12,7 @@ public partial class PlayerAnimationController : AnimationTree
 
 	public bool xisMoving;
 
-	public float FreefallThresholdVelocity = CharacterController.PixelsPerMeter * 4;
-	public float FallingThresholdVelocity = CharacterController.PixelsPerMeter * 10f;
+	public float FreefallThresholdVelocity = CharacterController.PixelsPerMeter * 4f;
 
 	public float ymovementSpeed;
 

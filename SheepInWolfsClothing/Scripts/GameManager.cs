@@ -1,3 +1,6 @@
+// v 0.2.0.0
+// Modified 10/29/26
+
 using Godot;
 using System;
 using System.Linq;
@@ -86,6 +89,8 @@ public partial class GameManager : Node2D
 
     public async void BeginLoadingZone(string anticipatedScene)
     {
+        _playerController.Visible = false;
+
         GD.Print("Request Send");
         // For one-way portals
         if (anticipatedScene == "")
@@ -108,5 +113,7 @@ public partial class GameManager : Node2D
         await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         // Now we can safely re-enable collision
         _playerController.SetCollisionLayerValue(2, true);
+
+        _playerController.Visible = true;
     }
 }
