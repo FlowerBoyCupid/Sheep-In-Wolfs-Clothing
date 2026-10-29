@@ -1,5 +1,7 @@
-// v 0.2.0.0
+// v 0.2.1.0
+// Previous: v 0.2.0.0
 // Modified 10/29/26
+// Added: early pause functionality
 
 using Godot;
 using System;
@@ -9,6 +11,8 @@ using System.Threading.Tasks;
 
 public partial class GameManager : Node2D
 {
+    [Export]
+    private Control _pauseScreen;
 
     [Export]
     private LoadManager _loadManager;
@@ -44,7 +48,13 @@ public partial class GameManager : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-
+        // If pause button is presssed, invert the current pause status
+        if (Input.IsActionJustPressed("Pause"))
+        {
+            GetTree().Paused = !GetTree().Paused;
+            
+            _pauseScreen.Visible = !_pauseScreen.Visible;
+        }
 	}
 
     public void SwapActiveLevel(Resource loadedLevel)

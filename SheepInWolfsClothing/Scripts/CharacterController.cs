@@ -1,6 +1,7 @@
 // Modified 10/29/26
-// v 0.2.0.0
-// Previous: v 0.1.1.0
+// v 0.2.1.0
+// Previous: v 0.2.0.0
+// Fixed bugs related to detecting non-existent tiles 
 
 using Godot;
 using System;
@@ -29,8 +30,6 @@ public partial class CharacterController : CharacterBody2D
 
 	[Export]
 	private PlayerAnimationController _animationHandler;
-	[Export]
-	private GameManager _gameManager;
 
 	public const float PixelsPerMeter = 16;
 	public const float MHorizonalSpeed = 10f;
@@ -85,9 +84,15 @@ public partial class CharacterController : CharacterBody2D
 			_horizontalDirection = 0;
 
 			if (Input.IsActionPressed("MoveRight"))
+			{
 				_horizontalDirection += 1;
+				_facingDirection = 1;
+			}
 			if (Input.IsActionPressed("MoveLeft"))
+			{
 				_horizontalDirection -= 1;
+				_facingDirection = -1;
+			}
 
 			currentVelocity.X = _horizontalDirection * PixelsPerMeter * MHorizonalSpeed;
 		}
@@ -216,7 +221,7 @@ public partial class CharacterController : CharacterBody2D
 				
 			// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
 			// Date Accessed: 10/28/26
-			if ((bool) currentTile.GetCustomData("danger"))
+			if (currentTile != null && (bool) currentTile.GetCustomData("danger"))
 			{
 				Visible = false;
 				// Reload the current level if danger encountered
@@ -252,31 +257,29 @@ public partial class CharacterController : CharacterBody2D
 
 			// Is Class: https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-is-class
 			// Date Accesssed: 10/28/26
+			
 			if (collider != null && collider.IsClass("TileMapLayer"))
 			{
 				TileMapLayer tileMapLayer = (TileMapLayer) collider;
 
 				// TileMapLayer functions: https://docs.godotengine.org/en/stable/classes/class_tilemaplayer.html
 				// Date Accessed: 10/28/26
-
+				
 				Vector2I cellLocation = tileMapLayer.LocalToMap(_playerRaycast.GetCollisionPoint(n));
-				
-				// For some reason cell location is off by one when raycasting to the left
-				if (_playerSprite.FlipH)
-					cellLocation -= new Vector2I(1, 0);
-				
-				//GD.Print(_currentChargeHorizontalVelocity);
+
+				GD.Print(cellLocation);
 
 				TileData currentTile = tileMapLayer.GetCellTileData(cellLocation);
 				
 				// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
 				// Date Accessed: 10/28/26
-				if ((bool) currentTile.GetCustomData("breakable") && _currentChargeHorizontalVelocity >= MaxChargeHorizontalVelocity)
+				if (currentTile != null && (bool) currentTile.GetCustomData("breakable") && _currentChargeHorizontalVelocity >= MaxChargeHorizontalVelocity)
 				{
 					tileMapLayer.EraseCell(cellLocation);
 
-					// Erase cell above as well
-					tileMapLayer.EraseCell(cellLocation - new Vector2I(0, 1));
+					// Erase cell below as well
+					if (tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)) != null)
+						tileMapLayer.EraseCell(cellLocation -  new Vector2I(0, 1));
 				}
 			}
 		}
