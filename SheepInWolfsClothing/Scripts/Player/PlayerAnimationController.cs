@@ -16,8 +16,12 @@
 fixed a bug where charge start would be skipped. */
 /***********************************************************/
 
+// Spent a ton of time messing around to attempt to fix a charge timing issue only to figure only apparentally the animations going into ChargeStart need to be at sync 
+// legimately just like a hour+ of bashing my head against a wall so awesome
+
 using Godot;
 using System;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
 public partial class PlayerAnimationController : AnimationTree
@@ -37,6 +41,7 @@ public partial class PlayerAnimationController : AnimationTree
 	public bool IsCharging = false;
 	public bool IsChargingStopped = false; 
 	public bool IsChargeRunning = false;
+	public bool FakeAss = false;
 
 
 	/*************************************************************************/
@@ -71,6 +76,13 @@ public partial class PlayerAnimationController : AnimationTree
 		_playerController.StoppedChargeRun -= StopCharge;
 	}
 
+    public override void _PhysicsProcess(double delta)
+    {
+        AnimationNodeStateMachinePlayback currentAnimationState = (AnimationNodeStateMachinePlayback) Get("parameters/playback");
+
+		GD.Print(currentAnimationState.GetCurrentNode() + " " + currentAnimationState.GetCurrentLength());
+    }
+
 	/*************************************************************************/
 	/* */
 	/* Function name: _Process */
@@ -85,8 +97,6 @@ public partial class PlayerAnimationController : AnimationTree
 		YmovementSpeed = _playerController.Velocity.Y;
 
 		IsChargeRunning = _playerController.IsCharging;
-
-		GD.Print("animation charging" + IsCharging);
 
 		if (XisMoving)
 		{
