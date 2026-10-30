@@ -583,7 +583,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u25bn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ktvqs"]
-size = Vector2(31, 29)
+size = Vector2(29, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_auh0w"]
 atlas = ExtResource("2_riicm")
@@ -969,11 +969,31 @@ advance_expression = "IsChargeRunning"
 advance_mode = 2
 advance_expression = "!IsCharging"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dcono"]
+advance_mode = 2
+advance_expression = "YmovementSpeed > FreefallThresholdVelocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eu1fl"]
+advance_mode = 2
+advance_expression = "YmovementSpeed > FreefallThresholdVelocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uvhm5"]
+advance_mode = 2
+advance_expression = "YmovementSpeed > FreefallThresholdVelocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dcc2p"]
+advance_mode = 2
+advance_expression = "YmovementSpeed > FreefallThresholdVelocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dw0cr"]
+advance_mode = 2
+advance_expression = "YmovementSpeed > FreefallThresholdVelocity"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qfxsk"]
 states/ChargeReady/node = SubResource("AnimationNodeBlendSpace1D_riicm")
 states/ChargeReady/position = Vector2(441, 521)
 states/ChargeRun/node = SubResource("AnimationNodeBlendSpace1D_lwxoj")
-states/ChargeRun/position = Vector2(915, 347)
+states/ChargeRun/position = Vector2(1128, 423)
 states/ChargeStart/node = SubResource("AnimationNodeBlendSpace1D_wwo2x")
 states/ChargeStart/position = Vector2(180, 441)
 states/End/position = Vector2(1301, 99)
@@ -990,8 +1010,8 @@ states/JumpReady/position = Vector2(452, 48)
 states/Start/position = Vector2(98, 185)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_tsig3")
 states/Walk/position = Vector2(452, 254)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_6bd04"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_mbux3"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_ry64c"), "ChargeRun", "Idle", SubResource("AnimationNodeStateMachineTransition_2aw7e"), "ChargeRun", "JumpReady", SubResource("AnimationNodeStateMachineTransition_n8uq3"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_sr4h7"), "Walk", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_w63vb"), "Idle", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_fo6gq"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0")]
-graph_offset = Vector2(-45.556458, 71.11023)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_6bd04"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_mbux3"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_ry64c"), "ChargeRun", "Idle", SubResource("AnimationNodeStateMachineTransition_2aw7e"), "ChargeRun", "JumpReady", SubResource("AnimationNodeStateMachineTransition_n8uq3"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_sr4h7"), "Walk", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_w63vb"), "Idle", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_fo6gq"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "Idle", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dcono"), "Walk", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_eu1fl"), "ChargeRun", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_uvhm5"), "ChargeStart", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dcc2p"), "ChargeReady", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dw0cr")]
+graph_offset = Vector2(230.44354, 52.11023)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376]
 collision_layer = 2
@@ -1005,10 +1025,10 @@ libraries/ = SubResource("AnimationLibrary_lwxoj")
 position = Vector2(0, -16)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_u25bn")
-target_position = Vector2(9.536743e-07, 19)
+target_position = Vector2(9.536743e-07, 20)
 
 [node name="BodyCollisionBox" type="CollisionShape2D" parent="." unique_id=1871119982]
-position = Vector2(-0.5, -14.5)
+position = Vector2(-1.5, -14.5)
 shape = SubResource("RectangleShape2D_ktvqs")
 
 [node name="BodySprite" type="AnimatedSprite2D" parent="." unique_id=121281737]

@@ -311,7 +311,9 @@ public partial class CharacterController : CharacterBody2D
 				
 				Vector2I cellLocation = tileMapLayer.LocalToMap(_playerRaycast.GetCollisionPoint(n));
 
-				//GD.Print(cellLocation);
+				// I thought I didn't need this but now I do so uh sure
+				if (_playerSprite.FlipH)
+					cellLocation -= new Vector2I(1, 0);
 
 				TileData currentTile = tileMapLayer.GetCellTileData(cellLocation);
 				
@@ -327,6 +329,8 @@ public partial class CharacterController : CharacterBody2D
 					if (tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)) != null)
 						tileMapLayer.EraseCell(cellLocation -  new Vector2I(0, 1));
 				}
+				else
+					GD.Print(cellLocation);
 			}
 		}
 	}

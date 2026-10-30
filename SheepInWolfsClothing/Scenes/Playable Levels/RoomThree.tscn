@@ -1,3 +1,49 @@
-[gd_scene format=3 uid="uid://d10k3cvib5xnj"]
+[gd_scene format=4 uid="uid://d10k3cvib5xnj"]
 
-[node name="RoomThree" type="Node2D" unique_id=1018588071]
+[ext_resource type="Script" uid="uid://xisn8txjqdem" path="res://Scripts/Game/MapZone.cs" id="1_dvlb2"]
+[ext_resource type="Script" uid="uid://d0uow86s11qid" path="res://Scripts/Game/ZonePortal.cs" id="2_31fk0"]
+[ext_resource type="TileSet" uid="uid://cfk6bumyx7v1f" path="res://Sprites (New)/Terrain/TerrainTileset.tres" id="3_ko077"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2js0p"]
+size = Vector2(20, 86.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b10vx"]
+size = Vector2(902, 384)
+
+[node name="RoomThree" type="Node2D" unique_id=2057169180 node_paths=PackedStringArray("CameraZone", "ZoneBoundary", "ZonePortals")]
+script = ExtResource("1_dvlb2")
+CameraZone = NodePath("CameraZone")
+ZoneBoundary = NodePath("CameraZone")
+ZonePortals = [NodePath("")]
+
+[node name="Portals" type="Node2D" parent="." unique_id=79590036]
+position = Vector2(870, 20)
+
+[node name="LeftPortal" type="Node2D" parent="Portals" unique_id=1041331057 node_paths=PackedStringArray("LoadZone", "SpawnPoint")]
+position = Vector2(-22, 227)
+script = ExtResource("2_31fk0")
+LoadZone = NodePath("Area2D")
+SpawnPoint = NodePath("SpawnLocation")
+
+[node name="Area2D" type="Area2D" parent="Portals/LeftPortal" unique_id=2146733290]
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/LeftPortal/Area2D" unique_id=1558882606]
+position = Vector2(-835, 2)
+shape = SubResource("RectangleShape2D_2js0p")
+
+[node name="SpawnLocation" type="Node2D" parent="Portals/LeftPortal" unique_id=2002013559]
+position = Vector2(-815, 28)
+
+[node name="CameraZone" type="Area2D" parent="." unique_id=2109205688]
+position = Vector2(428, 161)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraZone" unique_id=1828274451]
+shape = SubResource("RectangleShape2D_b10vx")
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=409370306 groups=["Tilemap"]]
+tile_map_data = PackedByteArray("AAAAABMAAAACAAMAAAABABMAAAACAAMAAAACABMAAAACAAMAAAADABMAAAACAAMAAAAEABMAAAACAAMAAAAFABMAAAACAAMAAAAGABMAAAACAAMAAAAHABMAAAACAAMAAAA=")
+tile_set = ExtResource("3_ko077")
