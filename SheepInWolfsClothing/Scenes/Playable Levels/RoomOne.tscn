@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cj7yngq3vrg7n"]
+
+[ext_resource type="Script" uid="uid://xisn8txjqdem" path="res://Scripts/Game/MapZone.cs" id="1_mtnvu"]
+[ext_resource type="TileSet" uid="uid://cfk6bumyx7v1f" path="res://Sprites (New)/Terrain/TerrainTileset.tres" id="2_4dvk8"]
+
+[node name="RoomOne" type="Node2D" unique_id=1471117581 node_paths=PackedStringArray("ZonePortals")]
+script = ExtResource("1_mtnvu")
+ZonePortals = []
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=734748626]
+tile_set = ExtResource("2_4dvk8")
