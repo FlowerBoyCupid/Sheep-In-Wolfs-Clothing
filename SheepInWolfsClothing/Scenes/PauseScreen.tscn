@@ -82,3 +82,4 @@ theme_override_font_sizes/font_size = 10
 text = "Main Menu"
 
 [connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/MainMenuButton" to="." method="OnMainMenuButtonPressed"]

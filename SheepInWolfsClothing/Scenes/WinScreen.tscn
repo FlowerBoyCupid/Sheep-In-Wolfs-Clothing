@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bhvay1i844at6"]
 
+[ext_resource type="Script" uid="uid://bchhkyn6g33f8" path="res://Scripts/WinScreen.cs" id="1_82r0j"]
 [ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_d8xbi"]
 [ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="2_82r0j"]
 
@@ -16,6 +17,7 @@ offset_right = 74.0
 offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_82r0j")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=772239563]
 layout_mode = 1
@@ -46,15 +48,39 @@ text = "You're Winner!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="MarginContainer/NinePatchRect" unique_id=1612696631]
+[node name="MainMenuButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=1612696631]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
 anchor_top = 0.65000004
 anchor_right = 0.7
 anchor_bottom = 0.86
+offset_left = 2.5999985
+offset_top = -28.0
+offset_right = 2.5999985
+offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("2_82r0j")
 theme_override_font_sizes/font_size = 10
 text = "Main Menu"
+
+[node name="ExitButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=317464793]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.65000004
+anchor_right = 0.7
+anchor_bottom = 0.86
+offset_left = 3.0999985
+offset_top = -0.94000244
+offset_right = 3.0999985
+offset_bottom = -0.94000244
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_82r0j")
+theme_override_font_sizes/font_size = 10
+text = "Exit"
+
+[connection signal="pressed" from="MarginContainer/NinePatchRect/MainMenuButton" to="." method="OnMainMenuButton"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]

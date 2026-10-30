@@ -8,14 +8,16 @@
 [ext_resource type="Script" uid="uid://drgvlibtlih8i" path="res://Scripts/LoadManager.cs" id="6_iuea6"]
 [ext_resource type="PackedScene" uid="uid://bg5om3ni2yrv" path="res://Scenes/LoadingScreen.tscn" id="7_kvfik"]
 
-[node name="MainGame" type="Node2D" unique_id=50887998 node_paths=PackedStringArray("_pauseScreen", "_loadManager", "_zonesContainer", "_playerController", "_cameraController")]
+[node name="MainGame" type="Node2D" unique_id=50887998 node_paths=PackedStringArray("_pauseScreen", "_winScreen", "_loadManager", "_zonesContainer", "_playerController", "_cameraController")]
 process_mode = 3
 script = ExtResource("1_ybmw1")
 _pauseScreen = NodePath("GUI/PauseScreen")
+_winScreen = NodePath("GUI/Win Screen")
 _loadManager = NodePath("LoadingManager")
 _zonesContainer = NodePath("LevelScenes")
 _playerController = NodePath("CharacterBody2D")
 _cameraController = NodePath("MainCamera")
+_mainMenuPathName = "res://Scenes/MainMenu.tscn"
 _startingSceneName = "Scenes/Gym.tscn"
 
 [node name="LevelScenes" type="Node2D" parent="." unique_id=889528788]
@@ -32,11 +34,14 @@ _gameManager = NodePath("..")
 
 [node name="GUI" type="CanvasLayer" parent="." unique_id=881915699]
 
-[node name="PauseScreen" parent="GUI" unique_id=1281134978 instance=ExtResource("4_iuea6")]
+[node name="PauseScreen" parent="GUI" unique_id=1281134978 node_paths=PackedStringArray("_gameManager") instance=ExtResource("4_iuea6")]
 visible = false
+_gameManager = NodePath("../..")
 
-[node name="Win Screen" parent="GUI" unique_id=1436118704 instance=ExtResource("5_321ql")]
+[node name="Win Screen" parent="GUI" unique_id=1436118704 node_paths=PackedStringArray("_gameManager") instance=ExtResource("5_321ql")]
+process_mode = 2
 visible = false
+_gameManager = NodePath("../..")
 
 [node name="LoadingManager" type="Node2D" parent="." unique_id=1819938357 node_paths=PackedStringArray("_loadingScreen")]
 script = ExtResource("6_iuea6")

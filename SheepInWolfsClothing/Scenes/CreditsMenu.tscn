@@ -10,54 +10,65 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1686819095]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -44.0
+offset_right = 309.0
+offset_bottom = 227.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_211g1")
+
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1268388902]
 layout_mode = 0
-offset_right = 318.0
-offset_bottom = 51.0
+offset_left = -5.0
+offset_top = 2.0
+offset_right = 317.0
+offset_bottom = 183.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=761813188]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+size_flags_stretch_ratio = 10.4
+theme_override_constants/separation = 20
 
-[node name="NinePatchRect" type="NinePatchRect" parent="ScrollContainer/VBoxContainer" unique_id=1686819095]
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1036616670]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture = ExtResource("1_211g1")
+text = "Credits
+(Press Escape to Leave!)"
+horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1208824877]
+[node name="Label2" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=990658094]
 layout_mode = 2
+text = "Director, Lead Artist, 
+Lead Programmer
+Dayton Hoban"
+horizontal_alignment = 1
 
-[node name="Button2" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1489333616]
+[node name="Label3" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=931166140]
 layout_mode = 2
+text = "Assistant Programmer
+Jacklitsch Bohdan"
+horizontal_alignment = 1
 
-[node name="Button3" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1443390510]
+[node name="Label4" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1440193173]
 layout_mode = 2
+text = "Composer
+TheoJ"
+horizontal_alignment = 1
 
-[node name="Button4" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1559084700]
+[node name="Label5" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=372359678]
 layout_mode = 2
+text = "Sound Effect Designers
+straynerd
+moddyfingers"
+horizontal_alignment = 1
 
-[node name="Button5" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1742638434]
+[node name="Label6" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1665286873]
 layout_mode = 2
-
-[node name="Button6" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1843656735]
-layout_mode = 2
-
-[node name="Button7" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=497392724]
-layout_mode = 2
-
-[node name="Button8" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=738167301]
-layout_mode = 2
-
-[node name="Button9" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1887041626]
-layout_mode = 2
-
-[node name="Button10" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=849780829]
-layout_mode = 2
-
-[node name="Button11" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=328024494]
-layout_mode = 2
-
-[node name="Button12" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1213575384]
-layout_mode = 2
+text = "Font Artist
+ColorSwitchFan25
+"
+horizontal_alignment = 1

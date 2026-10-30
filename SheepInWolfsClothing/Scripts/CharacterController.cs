@@ -28,9 +28,6 @@ public partial class CharacterController : CharacterBody2D
 	[Signal]
 	public delegate void StoppedChargeRunEventHandler();
 
-	[Export]
-	private PlayerAnimationController _animationHandler;
-
 	public const float PixelsPerMeter = 16;
 	public const float MHorizonalSpeed = 10f;
 	public const float JumpVelocity = -25f;

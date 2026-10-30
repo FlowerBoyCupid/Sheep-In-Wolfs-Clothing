@@ -1,3 +1,13 @@
+/************************************************************/
+/* Author: Prof Jackslitch */
+/* Due Date: October 30, 2026 */
+/* Course: CPSC 328 */
+/* Professor Name: Prof. Jackslitch */
+/* Assignment: Solo Project */
+/* Filename: BackgroundLoader.cs */
+/* Purpose: Loads following scenes in the background. */
+/***********************************************************/
+
 using Godot;
 using System;
 using System.Collections.Specialized;
@@ -16,7 +26,14 @@ public partial class BackgroundLoader : Node
     //! Maybe need this in future? For now, loaders have no ambiguity concerns
     //public Node AdoptiveParent { get; private set; }
 
-
+    /*************************************************************************/
+	/* */
+	/* Function name: IntializeObject */
+	/* Description: Ran to intialize a scene. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public void InitializeObject(string scenePath)
     {
         _scenePath = scenePath;
@@ -24,6 +41,14 @@ public partial class BackgroundLoader : Node
         ResourceLoader.LoadThreadedRequest(scenePath, useSubThreads: false);
     }
 
+    /*************************************************************************/
+	/* */
+	/* Function name: _Process */
+	/* Description: Ran every frame. */
+	/* Parameters: double delta - time between frames. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public override void _Process(double delta)
     {
         //! _scenePath *shouldn't* be null because InitializeObject is called right after the new()

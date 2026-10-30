@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://xisn8txjqdem" path="res://Scripts/MapZone.cs" id="1_rkuwk"]
 [ext_resource type="Texture2D" uid="uid://t67lu4xqipb1" path="res://Sprites (New)/Terrain/TerrainTileset.png" id="2_0xh53"]
-[ext_resource type="Script" uid="uid://ccodend4g86xq" path="res://Scripts/CameraZone.cs" id="2_wc1ir"]
 [ext_resource type="Texture2D" uid="uid://clnntagjqjjmh" path="res://Sprites (New)/Terrain/BreakableTileset.png" id="4_iqvoq"]
 [ext_resource type="Script" uid="uid://d0uow86s11qid" path="res://Scripts/ZonePortal.cs" id="8_o646l"]
 
@@ -155,7 +154,6 @@ position = Vector2(-30, 20)
 position = Vector2(428, 161)
 collision_layer = 0
 collision_mask = 0
-script = ExtResource("2_wc1ir")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraZone" unique_id=1624516686]
 position = Vector2(-148, -1)

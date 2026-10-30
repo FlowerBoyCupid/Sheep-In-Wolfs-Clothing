@@ -1,7 +1,7 @@
-// v 0.2.1.0
-// Previous: v 0.2.0.0
+// v 0.3.0.0
+// Previous: v 0.2.1.0
 // Modified 10/29/26
-// Added: early pause functionality
+// Added: exit to main menu
 
 using Godot;
 using System;
@@ -15,6 +15,9 @@ public partial class GameManager : Node2D
     private Control _pauseScreen;
 
     [Export]
+    private Control _winScreen;
+
+    [Export]
     private LoadManager _loadManager;
 
     [Export]
@@ -25,6 +28,11 @@ public partial class GameManager : Node2D
     
     [Export]
     private CameraController _cameraController;
+
+    [Export]
+    private string _mainMenuPathName;
+
+    private PackedScene _mainMenu;
 
     private MapZone _activeZone;
 
@@ -41,21 +49,32 @@ public partial class GameManager : Node2D
         _loadManager.LoadedLevel += SwapActiveLevel;
         _loadManager.FinishedProcess += EndLoadingZone;
 
-        BeginLoadingZone(_startingSceneName);
+        _mainMenu = ResourceLoader.Load<PackedScene>(_mainMenuPathName);
 
+        BeginLoadingZone(_startingSceneName);
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
         // If pause button is presssed, invert the current pause status
-        if (Input.IsActionJustPressed("Pause"))
+        if (Input.IsActionJustPressed("Pause") && !_winScreen.Visible)
         {
             GetTree().Paused = !GetTree().Paused;
             
             _pauseScreen.Visible = !_pauseScreen.Visible;
         }
 	}
+
+    public void ExitToMainMenu()
+    {
+        GetTree().Paused = false;
+
+        if (_mainMenu != null)
+			GetTree().ChangeSceneToPacked(_mainMenu);
+		else
+			GD.PrintErr("Main menu not found");
+    }
 
     public void SwapActiveLevel(Resource loadedLevel)
     {
