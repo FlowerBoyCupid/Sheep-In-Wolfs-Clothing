@@ -1,7 +1,20 @@
-// Modified 10/29/26
-// v 0.2.1.0
-// Previous: v 0.2.0.0
-// Fixed bugs related to detecting non-existent tiles 
+/************************************************************/
+/* Author: Prof. Jackslitch */
+/* Modified by: Dayton Hoban */
+/* Major: Computer Science */
+/* Creation Date: October 23, 2026 */
+/* Due Date: October 30, 2026 */
+/* Course: CPSC 328 */
+/* Professor Name: Prof Jackslitch */
+/* Assignment: Solo Project */
+/* Filename: CharacterController.cs */
+/* Last Modified: October 29, 2026 */
+/* Version: 0.2.1.0 */
+/* Previous Version: 0.2.0.0 */
+/* Purpose: Handles the player control and it's collisions. */
+/* Version Changes: Fixed a bug related to charging in the 
+wrong direction and improve ShapeCast. */
+/***********************************************************/
 
 using Godot;
 using System;
@@ -61,6 +74,14 @@ public partial class CharacterController : CharacterBody2D
 	private AnimatedSprite2D _playerSprite;
 
 
+	/*************************************************************************/
+	/* */
+	/* Function name: _Ready */
+	/* Description: Ran upon the object's instatation. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public override void _Ready()
 	{
 		_jumpFrameBufferTimer = GetNode<Timer>("JumpFrameBufferTimer");
@@ -69,6 +90,14 @@ public partial class CharacterController : CharacterBody2D
 		_playerSprite = GetNode<AnimatedSprite2D>("BodySprite");
 	}
 
+	/*************************************************************************/
+	/* */
+	/* Function name: _Ready */
+	/* Description: Ran every physics tick. */
+	/* Parameters: double delta - the time between frames. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public override void _PhysicsProcess(double delta)
 	{
 		// Godot yelled me unless I did this????
@@ -78,6 +107,7 @@ public partial class CharacterController : CharacterBody2D
 		// Movement if not charging
 		if (!isCharging)
 		{
+			// facing direction is never reset
 			_horizontalDirection = 0;
 
 			if (Input.IsActionPressed("MoveRight"))
@@ -95,27 +125,24 @@ public partial class CharacterController : CharacterBody2D
 		}
 		else
 		{
+			// Accelerate player until they reach max charge velocity
 			if (_currentChargeHorizontalVelocity < MaxChargeHorizontalVelocity)
 				_currentChargeHorizontalVelocity += ChargeAcceleration;
 			
 			if (_currentChargeJumpVelocity > MaxChargeJumpVelocity)
 				_currentChargeJumpVelocity -= ChargeJumpAcceleration;
 
+			// Use last facing direction before charge started
 			currentVelocity.X = _facingDirection * PixelsPerMeter * _currentChargeHorizontalVelocity;
 		}
 
-		
+		// Rotate raycast to match player direction
 		if (_playerSprite.FlipH)
-		{
 			_playerRaycast.Rotation = Math.Abs(_playerRaycast.Rotation);
-			//_playerBreakableBox.RotationDegrees = 0;
-		}
 		else
-		{
 			_playerRaycast.Rotation = -(Math.Abs(_playerRaycast.Rotation));
-			//_playerBreakableBox.RotationDegrees = 180;
-		}
 
+		// Check raycast collision
 		CheckForRaycast();
 
 		// Add the gravity.
@@ -199,15 +226,25 @@ public partial class CharacterController : CharacterBody2D
 			MoveAndSlide();
 		}
 
+		// Check for collision
 		CheckForCollision();
 	}
 
+	/*************************************************************************/
+	/* */
+	/* Function name: CheckForCollision */
+	/* Description: Checks for collision with player. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	private void CheckForCollision()
 	{
 		// https://docs.godotengine.org/en/stable/classes/class_kinematiccollision2d.html
 		// Date Accessed: 10/29/26
 		var collider = GetLastSlideCollision().GetCollider();
 
+		// Check if collider tile map, if so get collided tile
 		if (collider != null && collider.IsClass("TileMapLayer"))
 		{
 			TileMapLayer tileMapLayer = (TileMapLayer) collider;
@@ -221,13 +258,22 @@ public partial class CharacterController : CharacterBody2D
 			if (currentTile != null && (bool) currentTile.GetCustomData("danger"))
 			{
 				Visible = false;
-				// Reload the current level if danger encountered
+				// Reload the current level if danger encountered (ie. spikes)
 				GetTree().ReloadCurrentScene();
 			}
 		}
 	}
 
 	//! Might be better as an area 2D
+	/*************************************************************************/
+	/* */
+	/* Function name: CheckForRaycast */
+	/* Description: Checks shapeCast countinually to see objects in front of
+	the player. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	private void CheckForRaycast()
 	{
 		// Raycast2D Node: https://docs.godotengine.org/en/stable/classes/class_raycast2d.html#class-raycast2d
@@ -255,6 +301,7 @@ public partial class CharacterController : CharacterBody2D
 			// Is Class: https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-is-class
 			// Date Accesssed: 10/28/26
 			
+			// If collider is a tilemap
 			if (collider != null && collider.IsClass("TileMapLayer"))
 			{
 				TileMapLayer tileMapLayer = (TileMapLayer) collider;
@@ -264,12 +311,14 @@ public partial class CharacterController : CharacterBody2D
 				
 				Vector2I cellLocation = tileMapLayer.LocalToMap(_playerRaycast.GetCollisionPoint(n));
 
-				GD.Print(cellLocation);
+				//GD.Print(cellLocation);
 
 				TileData currentTile = tileMapLayer.GetCellTileData(cellLocation);
 				
 				// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
 				// Date Accessed: 10/28/26
+
+				// If player has charged to max and tile detected is breakable
 				if (currentTile != null && (bool) currentTile.GetCustomData("breakable") && _currentChargeHorizontalVelocity >= MaxChargeHorizontalVelocity)
 				{
 					tileMapLayer.EraseCell(cellLocation);
@@ -282,11 +331,27 @@ public partial class CharacterController : CharacterBody2D
 		}
 	}
 
-	// When frame buffer timer stops, input expires
+	/*************************************************************************/
+	/* */
+	/* Function name: OnJumpFrameBufferTimeout */
+	/* Description: Ran upon the jump frame buffer timeouts. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public void OnJumpFrameBufferTimeout()
 	{
 		_isJumpPressed = false;
 	}
+
+	/*************************************************************************/
+	/* */
+	/* Function name: OnChargeFrameBufferTimeout */
+	/* Description: Ran upon the charge frame buffer timeouts. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 
 	public void OnChargeFrameBufferTimeout()
 	{
@@ -296,6 +361,15 @@ public partial class CharacterController : CharacterBody2D
 	// Called via animation: https://www.reddit.com/r/godot/comments/dccx3e/calling_functions_in_animations/
 	// Author: u/golddotasksquestions
 	// Date Accessed: 10/28/26
+
+	/*************************************************************************/
+	/* */
+	/* Function name: StartChargeRun */
+	/* Description: Ran whenever charge run animation starts. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public void StartChargeRun()
 	{
 		isCharging = true;

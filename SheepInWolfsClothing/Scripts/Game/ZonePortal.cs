@@ -19,12 +19,6 @@ public partial class ZonePortal : Node2D
         LoadZone.BodyEntered += OnPlayerEntered;
     }
 
-    // Called every frame. 'delta' is the elapsed time since the previous frame.
-    public override void _Process(double delta)
-    {
-
-    }
-
     public void OnPlayerEntered(Node2D enteringBody)
     {
         GD.Print(LoadZone.GlobalPosition + " " + enteringBody.GlobalPosition);

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhvay1i844at6"]
 
-[ext_resource type="Script" uid="uid://bchhkyn6g33f8" path="res://Scripts/WinScreen.cs" id="1_82r0j"]
+[ext_resource type="Script" uid="uid://bchhkyn6g33f8" path="res://Scripts/UI/WinScreen.cs" id="1_82r0j"]
 [ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_d8xbi"]
 [ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="2_82r0j"]
 

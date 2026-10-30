@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://drufds10pvx2m"]
 
-[ext_resource type="Script" uid="uid://c0exj7h4i4heh" path="res://Scripts/CharacterController.cs" id="1_p3pgs"]
+[ext_resource type="Script" uid="uid://c0exj7h4i4heh" path="res://Scripts/Player/CharacterController.cs" id="1_p3pgs"]
 [ext_resource type="Texture2D" uid="uid://76or5i6uk65d" path="res://Sprites (New)/Player/SheepChargeReady.png" id="2_lwxoj"]
 [ext_resource type="Texture2D" uid="uid://k3faipy6wgvg" path="res://Sprites (New)/Player/SheepIdle.png" id="2_qfxsk"]
 [ext_resource type="Texture2D" uid="uid://b5kirwuffpa83" path="res://Sprites (New)/Player/SheepCharge.png" id="2_riicm"]
 [ext_resource type="Texture2D" uid="uid://dsnntn0tygq8t" path="res://Sprites (New)/Player/SheepJump.png" id="3_rc3s7"]
 [ext_resource type="Texture2D" uid="uid://his8l4asmnfg" path="res://Sprites (New)/Player/SheepWalk.png" id="4_qfxsk"]
-[ext_resource type="Script" uid="uid://dx0r5dlbpc57l" path="res://Scripts/PlayerAnimationController.cs" id="6_riicm"]
+[ext_resource type="Script" uid="uid://dx0r5dlbpc57l" path="res://Scripts/Player/PlayerAnimationController.cs" id="6_riicm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u25bn"]
 
@@ -990,11 +990,10 @@ states/Walk/position = Vector2(452, 254)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_6bd04"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_mbux3"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_ry64c"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_sr4h7"), "ChargeRun", "Idle", SubResource("AnimationNodeStateMachineTransition_2aw7e"), "ChargeRun", "JumpReady", SubResource("AnimationNodeStateMachineTransition_n8uq3"), "Idle", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_fo6gq"), "Walk", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_w63vb")]
 graph_offset = Vector2(-133.55646, 14.110245)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376 node_paths=PackedStringArray("_animationHandler")]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376]
 collision_layer = 2
 collision_mask = 41
 script = ExtResource("1_p3pgs")
-_animationHandler = NodePath("AnimationTree")
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=258571229]
 position = Vector2(0, -16)

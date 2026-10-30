@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dnx1g4k08mlry"]
 
-[ext_resource type="Script" uid="uid://dbbb0n36gd7s4" path="res://Scripts/GameManager.cs" id="1_ybmw1"]
+[ext_resource type="Script" uid="uid://dbbb0n36gd7s4" path="res://Scripts/Game/GameManager.cs" id="1_ybmw1"]
 [ext_resource type="PackedScene" uid="uid://drufds10pvx2m" path="res://Scenes/SheepPlayer.tscn" id="2_ybmw1"]
-[ext_resource type="Script" uid="uid://b4xavjqfigooa" path="res://Scripts/CameraController.cs" id="3_321ql"]
-[ext_resource type="PackedScene" uid="uid://bp7a0ajloadwg" path="res://Scenes/PauseScreen.tscn" id="4_iuea6"]
-[ext_resource type="PackedScene" uid="uid://bhvay1i844at6" path="res://Scenes/WinScreen.tscn" id="5_321ql"]
-[ext_resource type="Script" uid="uid://drgvlibtlih8i" path="res://Scripts/LoadManager.cs" id="6_iuea6"]
+[ext_resource type="Script" uid="uid://b4xavjqfigooa" path="res://Scripts/Player/CameraController.cs" id="3_321ql"]
+[ext_resource type="PackedScene" uid="uid://bp7a0ajloadwg" path="res://Scenes/UI/PauseScreen.tscn" id="4_iuea6"]
+[ext_resource type="PackedScene" uid="uid://bhvay1i844at6" path="res://Scenes/UI/WinScreen.tscn" id="5_321ql"]
+[ext_resource type="Script" uid="uid://drgvlibtlih8i" path="res://Scripts/Loading/LoadManager.cs" id="6_iuea6"]
 [ext_resource type="PackedScene" uid="uid://bg5om3ni2yrv" path="res://Scenes/LoadingScreen.tscn" id="7_kvfik"]
 
 [node name="MainGame" type="Node2D" unique_id=50887998 node_paths=PackedStringArray("_pauseScreen", "_winScreen", "_loadManager", "_zonesContainer", "_playerController", "_cameraController")]
@@ -17,8 +17,8 @@ _loadManager = NodePath("LoadingManager")
 _zonesContainer = NodePath("LevelScenes")
 _playerController = NodePath("CharacterBody2D")
 _cameraController = NodePath("MainCamera")
-_mainMenuPathName = "res://Scenes/MainMenu.tscn"
-_startingSceneName = "Scenes/Gym.tscn"
+_mainMenuPathName = "res://Scenes/UI/MainMenu.tscn"
+_startingSceneName = "res://Scenes/Testing Levels/Gym.tscn"
 
 [node name="LevelScenes" type="Node2D" parent="." unique_id=889528788]
 

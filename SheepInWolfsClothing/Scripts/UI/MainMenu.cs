@@ -4,7 +4,7 @@
 /* Creation Date: October 29, 2026 */
 /* Due Date: October 30, 2026 */
 /* Course: CPSC 328 */
-/* Professor Name: Dr. Jackslitch */
+/* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: MainMenu.cs */
 /* Last Modified: October 29, 2026 */

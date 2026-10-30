@@ -19,12 +19,6 @@ public partial class LoadingScreen : CanvasLayer
         screenAnimator.AnimationFinished += OnFadingFinish;
     }
 
-    // Called every frame. 'delta' is the elapsed time since the previous frame.
-    public override void _Process(double delta)
-    {
-        // Loading bar logic could go here
-    }
-
     public void FadeIn()
     {
         this.Visible = true;

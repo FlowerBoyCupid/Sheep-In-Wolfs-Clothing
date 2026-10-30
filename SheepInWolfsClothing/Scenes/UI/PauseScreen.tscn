@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bp7a0ajloadwg"]
 
 [ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_8uhfr"]
-[ext_resource type="Script" uid="uid://b0h5mjvtvjr5v" path="res://Scripts/PauseHandler.cs" id="1_cjlot"]
+[ext_resource type="Script" uid="uid://b0h5mjvtvjr5v" path="res://Scripts/UI/PauseHandler.cs" id="1_cjlot"]
 [ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="2_cjlot"]
 
 [node name="PauseScreen" type="Control" unique_id=1281134978]
