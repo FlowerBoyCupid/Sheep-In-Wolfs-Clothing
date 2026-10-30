@@ -20,14 +20,15 @@ using System;
 using System.Linq;
 using System.Xml;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
 public partial class GameManager : Node2D
 {
     [Export]
-    private Control _pauseScreen;
+    private PauseHandler _pauseScreen;
 
     [Export]
-    private Control _winScreen;
+    private WinScreen _winScreen;
 
     [Export]
     private LoadManager _loadManager;
@@ -160,6 +161,7 @@ public partial class GameManager : Node2D
         // For one-way portals
         if (anticipatedScene == "")
         {
+            _playerController.Visible = true;
             return;
         }
         // Need to do this becasue of the Instantiate Call's mechanics

@@ -1,6 +1,20 @@
-// Modified 10/30/26
-// v 0.3.1.0
-// v 0.2.0.0
+/************************************************************/
+/* Author: Prof. Jackslitch */
+/* Modified by: Dayton Hoban */
+/* Major: Computer Science */
+/* Creation Date: October 23, 2026 */
+/* Due Date: October 30, 2026 */
+/* Course: CPSC 328 */
+/* Professor Name: Prof Jackslitch */
+/* Assignment: Solo Project */
+/* Filename: PlayerAnimationController.cs */
+/* Last Modified: October 26, 2026 */
+/* Version: 0.3.1.2 */
+/* Previous Version: 0.1.0.0 */
+/* Purpose: Handles player animation. */
+/* Version Changes: Renamed variables to match standard and
+fixed a bug where charge start would be skipped. */
+/***********************************************************/
 
 using Godot;
 using System;
@@ -11,21 +25,28 @@ public partial class PlayerAnimationController : AnimationTree
 	[Export]
 	private CharacterController _playerController;
 
-	public bool xisMoving;
+	public bool XisMoving;
 
 	public float FreefallThresholdVelocity = CharacterController.PixelsPerMeter * 4f;
 
-	public float ymovementSpeed;
+	public float YmovementSpeed;
 
-	public bool isGrounded;
+	public bool IsGrounded;
 
-	public bool isJumping;
-	public bool isCharging = false;
-	public bool isChargingStopped = false; 
-	public bool isChargeRunning = false;
+	public bool IsJumping;
+	public bool IsCharging = false;
+	public bool IsChargingStopped = false; 
+	public bool IsChargeRunning = false;
 
 
-	// Called when the node enters the scene tree for the first time.
+	/*************************************************************************/
+	/* */
+	/* Function name: _EnterTree */
+	/* Description: Called upon the node entering the tree for the first time. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public override void _EnterTree()
 	{
 		_playerController.StartedJump += StartJump;
@@ -33,6 +54,15 @@ public partial class PlayerAnimationController : AnimationTree
 		_playerController.ReleasedCharge += ReleaseCharge;
 		_playerController.StoppedChargeRun += StopCharge;
 	}
+
+	/*************************************************************************/
+	/* */
+	/* Function name: _ExitTree */
+	/* Description: Called upon the node exiting the tree. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public override void _ExitTree()
 	{
 		_playerController.StartedJump -= StartJump;
@@ -41,15 +71,24 @@ public partial class PlayerAnimationController : AnimationTree
 		_playerController.StoppedChargeRun -= StopCharge;
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	/*************************************************************************/
+	/* */
+	/* Function name: _Process */
+	/* Description: Called every frame. */
+	/* Parameters: double delta - time between frames. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public override void _Process(double delta)
 	{
-		xisMoving = _playerController.Velocity.X != 0;
-		ymovementSpeed = _playerController.Velocity.Y;
+		XisMoving = _playerController.Velocity.X != 0;
+		YmovementSpeed = _playerController.Velocity.Y;
 
-		isChargeRunning = _playerController.isCharging;
+		IsChargeRunning = _playerController.IsCharging;
 
-		if (xisMoving)
+		GD.Print("animation charging" + IsCharging);
+
+		if (XisMoving)
 		{
 			this.Set("parameters/Idle/blend_position", _playerController.Velocity.Normalized().X);
 			this.Set("parameters/Walk/blend_position", _playerController.Velocity.Normalized().X);
@@ -62,32 +101,65 @@ public partial class PlayerAnimationController : AnimationTree
 			this.Set("parameters/ChargeRun/blend_position", _playerController.Velocity.Normalized().X);
 		}
 
-		isGrounded = _playerController.IsOnFloor();
+		IsGrounded = _playerController.IsOnFloor();
 		
-		if (isGrounded)
+		if (IsGrounded)
 		{
-			isJumping = false;
-			isChargingStopped = false;
+			IsJumping = false;
+			IsChargingStopped = false;
 		}
 	}
 
+	/*************************************************************************/
+	/* */
+	/* Function name: StartJump */
+	/* Description: Called whenever a jump is started. */
+	/* Parameters: double delta - time between frames. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public void StartJump()
 	{
-		isJumping = true;
+		IsJumping = true;
 	}
 
+	/*************************************************************************/
+	/* */
+	/* Function name: StartCharge */
+	/* Description: Called every whnever a charge is started. */
+	/* Parameters: double delta - time between frames. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public void StartCharge()
 	{
-		isCharging = true;
+		IsCharging = true;
 	}
 
+	/*************************************************************************/
+	/* */
+	/* Function name: ReleaseCharge */
+	/* Description: Called when the charge button is released. */
+	/* Parameters: double delta - time between frames. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public void ReleaseCharge()
 	{
-		isCharging = false;
+		IsCharging = false;
 	}
 
+	/*************************************************************************/
+	/* */
+	/* Function name: StopCharge */
+	/* Description: Called whenever charge running stops. */
+	/* Parameters: double delta - time between frames. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	public void StopCharge()
 	{
-		isChargingStopped = true;
+		IsChargingStopped = true;
 	}
+
 }

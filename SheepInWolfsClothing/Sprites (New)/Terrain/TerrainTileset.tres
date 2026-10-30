@@ -71,7 +71,7 @@ texture = ExtResource("1_73m35")
 0:0/0/custom_data_1 = true
 
 [resource]
-physics_layer_0/collision_layer = 2
+physics_layer_0/collision_layer = 1
 custom_data_layer_0/name = "breakable"
 custom_data_layer_0/type = 1
 custom_data_layer_1/name = "danger"

@@ -15,6 +15,7 @@ public partial class ZonePortal : Node2D
 {
     [Export]
     public string ConnectedScene { get; private set; }
+    
     [Export]
     public Area2D LoadZone { get; private set; }
     [Export]

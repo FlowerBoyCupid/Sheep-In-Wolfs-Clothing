@@ -64,7 +64,7 @@ public partial class CharacterController : CharacterBody2D
 	
 	private bool _movementLocked = false;
 
-	public bool isCharging {get; private set;}
+	public bool IsCharging {get; private set;}
 
 	private Timer _jumpFrameBufferTimer;
 	private Timer _chargeFrameBufferTimer;
@@ -105,7 +105,7 @@ public partial class CharacterController : CharacterBody2D
 		Godot.Vector2 currentVelocity = new Godot.Vector2(0, previousVelocity.Y);
 
 		// Movement if not charging
-		if (!isCharging)
+		if (!IsCharging)
 		{
 			// facing direction is never reset
 			_horizontalDirection = 0;
@@ -193,7 +193,7 @@ public partial class CharacterController : CharacterBody2D
 		// Handle Jump
 		if (_isJumpPressed && IsOnFloor() && !_movementLocked)
 		{
-			if (!isCharging)
+			if (!IsCharging)
 				currentVelocity.Y = JumpVelocity * PixelsPerMeter;
 			else
 				currentVelocity.Y = _currentChargeJumpVelocity * PixelsPerMeter;
@@ -214,7 +214,7 @@ public partial class CharacterController : CharacterBody2D
 		// Timer prevents charge from immediately being cancelled
 		if (IsOnWall())
 		{	
-			isCharging = false;
+			IsCharging = false;
 
 			_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
 
@@ -372,7 +372,7 @@ public partial class CharacterController : CharacterBody2D
 	/************************************************************************/
 	public void StartChargeRun()
 	{
-		isCharging = true;
+		IsCharging = true;
 	}
 }
 

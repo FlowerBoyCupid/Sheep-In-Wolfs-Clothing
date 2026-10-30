@@ -42,7 +42,7 @@ public partial class MainMenu : Control
 
 		_creditsMenu = GetNode<Control>("CreditsMenu");
 		// _audioSettingsMenu = GetNode<Control>("AudioSettingsMenu");
-		_mainMenu = GetNode<MarginContainer>("MainMenu");
+		_mainMenu = GetNode<MarginContainer>("MarginContainer");
 
 		if (_creditsMenu != null)
 			_creditsMenu.Visible = false;
