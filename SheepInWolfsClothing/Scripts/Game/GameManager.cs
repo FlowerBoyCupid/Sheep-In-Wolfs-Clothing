@@ -1,7 +1,19 @@
-// v 0.3.0.0
-// Previous: v 0.2.1.0
-// Modified 10/29/26
-// Added: exit to main menu
+/************************************************************/
+/* Author: Prof. Jackslitch */
+/* Modified by: Dayton Hoban */
+/* Major: Computer Science */
+/* Creation Date: October 23, 2026 */
+/* Due Date: October 30, 2026 */
+/* Course: CPSC 328 */
+/* Professor Name: Prof Jackslitch */
+/* Assignment: Solo Project */
+/* Filename: GameManager.cs */
+/* Last Modified: October 30, 2026 */
+/* Version: 0.3.1.0 */
+/* Previous Version: 0.3.0.0 */
+/* Purpose: Handles the loading objects between scenes. */
+/* Version Changes: Moved pause handling to pause function. */
+/***********************************************************/
 
 using Godot;
 using System;
@@ -38,12 +50,17 @@ public partial class GameManager : Node2D
 
     private Node2D _spawnPoint;
 
-    //private MapZone[] _loadedZones;
-
     [Export]
     private string _startingSceneName;
 
-    // Called when the node enters the scene tree for the first time.
+    /*************************************************************************/
+	/* */
+	/* Function name: _Ready */
+	/* Description: Ran upon the object's instatation. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public override void _Ready()
 	{
         _loadManager.LoadedLevel += SwapActiveLevel;
@@ -54,20 +71,19 @@ public partial class GameManager : Node2D
         BeginLoadingZone(_startingSceneName);
     }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-        // If pause button is presssed, invert the current pause status
-        if (Input.IsActionJustPressed("Pause") && !_winScreen.Visible)
-        {
-            GetTree().Paused = !GetTree().Paused;
-            
-            _pauseScreen.Visible = !_pauseScreen.Visible;
-        }
-	}
-
+    /*************************************************************************/
+	/* */
+	/* Function name: ExitToMainMenu */
+	/* Description: Exits the scene to the main menu. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public void ExitToMainMenu()
     {
+        // Unpause the game
+        //! This might be risky to do but we can just trust this function is only called
+        // at adequate times and the scene switches fast enough
         GetTree().Paused = false;
 
         if (_mainMenu != null)
@@ -76,10 +92,19 @@ public partial class GameManager : Node2D
 			GD.PrintErr("Main menu not found");
     }
 
+    /*************************************************************************/
+	/* */
+	/* Function name: SwapActiveLevel */
+	/* Description: Swaps the active level to the inputted level. */
+	/* Parameters: Resource loadedLevel - the level to be swapped to */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public void SwapActiveLevel(Resource loadedLevel)
     {
         // This is causing collision problems, fixed using async methods
         MapZone nouveauZone = (MapZone)((PackedScene)loadedLevel).Instantiate();
+
         _zonesContainer.AddChild(nouveauZone);
 
         if (_activeZone != null)
@@ -89,8 +114,10 @@ public partial class GameManager : Node2D
             _activeZone.QueueFree();
 
             _spawnPoint = null;
+
             foreach (ZonePortal zonePortal in nouveauZone.ZonePortals)
             {
+                // Connect the spawn point to the corresponding portal
                 if (zonePortal.ConnectedScene == previousScene)
                 {
                     _spawnPoint = zonePortal.SpawnPoint;
@@ -116,6 +143,15 @@ public partial class GameManager : Node2D
         _playerController.GlobalPosition = _spawnPoint.GlobalPosition;
     }
 
+    /*************************************************************************/
+	/* */
+	/* Function name: BeginLoadingZone */
+	/* Description: Begins the loading process for the inputted scene. */
+	/* Parameters: string anticipatedScene - the path of the scene to be 
+    loaded. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public async void BeginLoadingZone(string anticipatedScene)
     {
         _playerController.Visible = false;
@@ -134,6 +170,14 @@ public partial class GameManager : Node2D
         _loadManager.BeginLoadProcess(anticipatedScene);
     }
 
+    /*************************************************************************/
+	/* */
+	/* Function name: EndLoadingZone */
+	/* Description: Resolves the loading process after it's completed. */
+	/* Parameters: none. */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public async void EndLoadingZone()
     {
         // First frame is that which is called before Physics evaluates

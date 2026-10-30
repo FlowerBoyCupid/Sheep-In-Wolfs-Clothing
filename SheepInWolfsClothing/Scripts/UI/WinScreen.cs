@@ -1,3 +1,6 @@
+// v 0.2.2.0
+// 10/29/26
+
 using Godot;
 using System;
 

@@ -35,6 +35,7 @@ _gameManager = NodePath("..")
 [node name="GUI" type="CanvasLayer" parent="." unique_id=881915699]
 
 [node name="PauseScreen" parent="GUI" unique_id=1281134978 node_paths=PackedStringArray("_gameManager") instance=ExtResource("4_iuea6")]
+process_mode = 1
 visible = false
 _gameManager = NodePath("../..")
 
