@@ -585,7 +585,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u25bn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ktvqs"]
-size = Vector2(29, 29)
+size = Vector2(28, 29)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_auh0w"]
 atlas = ExtResource("2_riicm")
@@ -1030,11 +1030,10 @@ shape = SubResource("RectangleShape2D_u25bn")
 target_position = Vector2(9.536743e-07, 15.999999)
 
 [node name="BodyCollisionBox" type="CollisionShape2D" parent="." unique_id=1871119982]
-position = Vector2(-1.5, -14.5)
+position = Vector2(-1, -14.5)
 shape = SubResource("RectangleShape2D_ktvqs")
 
 [node name="BodySprite" type="AnimatedSprite2D" parent="." unique_id=121281737]
-position = Vector2(-1, 0)
 sprite_frames = SubResource("SpriteFrames_j4fqr")
 animation = &"Idle"
 autoplay = "Idle"

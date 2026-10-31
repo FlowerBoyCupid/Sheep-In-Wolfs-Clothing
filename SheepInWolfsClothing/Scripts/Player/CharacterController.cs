@@ -9,16 +9,12 @@
 /* Assignment: Solo Project */
 /* Filename: CharacterController.cs */
 /* Last Modified: October 31, 2026 */
-/* Version: 0.4.1.0 */
-/* Previous Version: 0.4.0.0 */
+/* Version: 0.4.1.1 */
+/* Previous Version: 0.4.1.0 */
 /* Purpose: Handles the player control and it's collisions. */
-/* Version Changes: 
-- Fixed a bug in which non-breakable tiles
-neighboring the breakable tile could be erased. 
-
-- Fixed a bugin which the player could not go through multiple 
-breakable tiles in sucession which also now allows for a more
-acurrate shapecast. */
+/* Version Changes: I lied in the last update now its actually
+fixed. I hope... Also changed to GetSlideCollision() for 
+better overall collision detection hopefully. */
 /***********************************************************/
 
 using Godot;
@@ -148,9 +144,6 @@ public partial class CharacterController : CharacterBody2D
 		else
 			_playerRaycast.Rotation = -(Math.Abs(_playerRaycast.Rotation));
 
-		// Check raycast collision
-		CheckForRaycast();
-
 		// Add the gravity.
 		if (!IsOnFloor())
 		{
@@ -224,6 +217,9 @@ public partial class CharacterController : CharacterBody2D
 		// Check for collision
 		if (GetSlideCollisionCount() > 0)
 			CheckForCollision();
+		
+		// Check raycast collision
+		CheckForRaycast();
 	}
 
 	/*************************************************************************/
@@ -236,46 +232,55 @@ public partial class CharacterController : CharacterBody2D
 	/************************************************************************/
 	private void CheckForCollision()
 	{
-		// https://docs.godotengine.org/en/stable/classes/class_kinematiccollision2d.html
-		// Date Accessed: 10/29/26
-		var collider = GetLastSlideCollision().GetCollider();
-
-		TileData currentTile = null;
-
-		// Check if collider tile map, if so get collided tile
-		if (collider != null && collider.IsClass("TileMapLayer"))
+		// https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html
+		// Date Accessed: 10/31/26
+		for (int n = 0; n < GetSlideCollisionCount(); n++)
 		{
-			TileMapLayer tileMapLayer = (TileMapLayer) collider;
+			var collider = GetSlideCollision(n).GetCollider();
+			
+			TileData currentTile;
 
-			Vector2I cellLocation = tileMapLayer.LocalToMap(GetLastSlideCollision().GetPosition());
-
-			currentTile = tileMapLayer.GetCellTileData(cellLocation);
-
-			GD.Print("cell collision" + cellLocation);
-
-			// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
-			// Date Accessed: 10/28/26
-			if (currentTile != null && (bool) currentTile.GetCustomData("danger"))
+			// Check if collider tile map, if so get collided tile
+			if (collider != null && collider.IsClass("TileMapLayer"))
 			{
-				Visible = false;
-				// Reload the current level if danger encountered (ie. spikes)
-				GetTree().ReloadCurrentScene();
-			}
-		}
+				TileMapLayer tileMapLayer = (TileMapLayer) collider;
 
-		// If lost velocity (by colliding with a wall), cancel charge
-		// Timer prevents charge from immediately being cancelled
-		if (IsOnWall())
-		{	
-			if (currentTile != null && (bool) currentTile.GetCustomData("breakable"))
+				Vector2I cellLocation = tileMapLayer.LocalToMap(GetLastSlideCollision().GetPosition());
+
+				if (_playerSprite.FlipH)
+					cellLocation -=  new Vector2I(1, 0);
+
+				currentTile = tileMapLayer.GetCellTileData(cellLocation);
+
+				// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
+				// Date Accessed: 10/28/26
+				if (currentTile != null && (bool) currentTile.GetCustomData("danger"))
+				{
+					Visible = false;
+
+					// Reload the current level if danger encountered (ie. spikes)
+					GetTree().ReloadCurrentScene();
+				}
+				else if (currentTile == null)
+					return;
+			}
+			else
 				return;
 
-			IsCharging = false;
+			// If lost velocity (by colliding with a wall), cancel charge
+			// Timer prevents charge from immediately being cancelled
+			if (IsOnWall())
+			{	
+				if ((bool) currentTile.GetCustomData("breakable"))
+					return;
 
-			_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
-			_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
+				IsCharging = false;
 
-			EmitSignal(SignalName.StoppedChargeRun);
+				_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
+				_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
+
+				EmitSignal(SignalName.StoppedChargeRun);
+			}
 		}
 	}
 
@@ -344,8 +349,8 @@ public partial class CharacterController : CharacterBody2D
 					if (tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)) != null && (bool) tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)).GetCustomData("breakable"))
 						tileMapLayer.EraseCell(cellLocation -  new Vector2I(0, 1));
 				}
-				else
-					GD.Print(cellLocation);
+				//else
+					//GD.Print(cellLocation);
 			}
 		}
 	}

@@ -20,6 +20,7 @@ ZoneBoundary = NodePath("CameraZone")
 ZonePortals = [NodePath("Portals/LeftPortal"), NodePath("Portals/RightPortal")]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1713554820]
+visible = false
 scroll_scale = Vector2(0.85, 1)
 
 [node name="BackgroundTilemap" type="TileMapLayer" parent="Parallax2D" unique_id=1780087244]
@@ -32,7 +33,6 @@ collision_enabled = false
 position = Vector2(870, 20)
 
 [node name="LeftPortal" type="Node2D" parent="Portals" unique_id=1041331057 node_paths=PackedStringArray("LoadZone", "SpawnPoint")]
-visible = false
 position = Vector2(-22, 227)
 script = ExtResource("3_te7sq")
 LoadZone = NodePath("Area2D")
@@ -47,7 +47,7 @@ position = Vector2(-863, 13)
 shape = SubResource("RectangleShape2D_2js0p")
 
 [node name="SpawnLocation" type="Node2D" parent="Portals/LeftPortal" unique_id=2002013559]
-position = Vector2(-844, 57)
+position = Vector2(-831, 57)
 
 [node name="RightPortal" type="Node2D" parent="Portals" unique_id=289024458 node_paths=PackedStringArray("LoadZone", "SpawnPoint")]
 position = Vector2(980, -165)

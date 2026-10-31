@@ -68,9 +68,23 @@ texture = ExtResource("1_73m35")
 11:4/0 = 0
 11:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 11:4/0/custom_data_0 = true
+0:0/next_alternative_id = 8
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.2701588, -2.7746792, 2.8737745, -2.8737755, 8, 8, -8, 8)
 0:0/0/custom_data_1 = true
+0:0/5 = 5
+0:0/5/flip_v = true
+0:0/5/physics_layer_0/polygon_0/points = PackedVector2Array(-3.2701588, 2.7746792, 2.8737745, 2.8737755, 8, -8, -8, -8)
+0:0/5/custom_data_1 = true
+0:0/6 = 6
+0:0/6/transpose = true
+0:0/6/physics_layer_0/polygon_0/points = PackedVector2Array(-2.7746792, 3.2701588, -2.8737755, -2.8737745, 8, -8, 8, 8)
+0:0/6/custom_data_1 = true
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/transpose = true
+0:0/7/physics_layer_0/polygon_0/points = PackedVector2Array(2.7746792, -3.2701588, 2.8737755, 2.8737745, -8, 8, -8, -8)
+0:0/7/custom_data_1 = true
 
 [resource]
 physics_layer_0/collision_layer = 1
