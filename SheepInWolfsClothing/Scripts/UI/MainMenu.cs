@@ -7,10 +7,12 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: MainMenu.cs */
-/* Last Modified: October 29, 2026 */
-/* Version: 0.3.0.0 */
+/* Last Modified: October 30, 2026 */
+/* Version: 0.4.0.0 */
+/* Previous Version: 0.3.0.0 */
 /* Purpose: Handles the main menu and all functions tied
 to its buttons. */
+/* Version Changes: Added signal for audio settings menu */
 /***********************************************************/
 
 using Godot;
@@ -27,6 +29,9 @@ public partial class MainMenu : Control
 
 	[Export]
 	private string _mainGamePathName;
+
+	[Signal]
+	public delegate void LoadAudioSettingsMenuEventHandler();
 
 	/*************************************************************************/
 	/* */
@@ -111,9 +116,9 @@ public partial class MainMenu : Control
 	/* Return Value: none */
 	/* */
 	/************************************************************************/
-	private void OnAudioSettingsButtonPressed()
+	public void OnAudioSettingsButtonPressed()
 	{
-		GD.Print("To be implemented");
+		EmitSignal(SignalName.LoadAudioSettingsMenu);
 	}
 
 	/*************************************************************************/

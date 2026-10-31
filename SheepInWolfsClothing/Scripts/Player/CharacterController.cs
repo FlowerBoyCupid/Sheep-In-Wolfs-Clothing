@@ -8,12 +8,12 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: CharacterController.cs */
-/* Last Modified: October 29, 2026 */
-/* Version: 0.2.1.0 */
-/* Previous Version: 0.2.0.0 */
+/* Last Modified: October 30, 2026 */
+/* Version: 0.4.0.0 */
+/* Previous Version: 0.2.1.0 */
 /* Purpose: Handles the player control and it's collisions. */
-/* Version Changes: Fixed a bug related to charging in the 
-wrong direction and improve ShapeCast. */
+/* Version Changes: Removed speed requirement on breaking
+walls and adjust acceleration for charging. */
 /***********************************************************/
 
 using Godot;
@@ -50,8 +50,8 @@ public partial class CharacterController : CharacterBody2D
 	public const float MaxChargeJumpVelocity = -35f;
 	public const float MaxChargeHorizontalVelocity = 20f;
 
-	public const float ChargeAcceleration = .05f;
-	public const float ChargeJumpAcceleration = .05f;
+	public const float ChargeAcceleration = .1f;
+	public const float ChargeJumpAcceleration = .1f;
 
 	private float _currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
 	private float _currentChargeJumpVelocity = JumpVelocity - ChargeInitialOffset;
@@ -217,6 +217,7 @@ public partial class CharacterController : CharacterBody2D
 			IsCharging = false;
 
 			_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
+			_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
 
 			EmitSignal(SignalName.StoppedChargeRun);
 		}
@@ -321,7 +322,7 @@ public partial class CharacterController : CharacterBody2D
 				// Date Accessed: 10/28/26
 
 				// If player has charged to max and tile detected is breakable
-				if (currentTile != null && (bool) currentTile.GetCustomData("breakable") && _currentChargeHorizontalVelocity >= MaxChargeHorizontalVelocity)
+				if (currentTile != null && (bool) currentTile.GetCustomData("breakable") && IsCharging)
 				{
 					tileMapLayer.EraseCell(cellLocation);
 

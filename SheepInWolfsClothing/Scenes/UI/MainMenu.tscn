@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="2_k8um8"]
 [ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="3_jex3y"]
 [ext_resource type="PackedScene" uid="uid://onig4ljw5a7m" path="res://Scenes/UI/CreditsMenu.tscn" id="4_744d7"]
+[ext_resource type="PackedScene" uid="uid://c5vwg00n5atdu" path="res://Scenes/UI/AudioSettingsMenu.tscn" id="5_k8um8"]
+[ext_resource type="AudioStream" uid="uid://cgdsem6iwe50y" path="res://Sounds/Music/SecondRoomMainMenuMusic.wav" id="6_jex3y"]
 
 [node name="Main Menu" type="Control" unique_id=278496631]
 layout_mode = 3
@@ -114,7 +116,18 @@ theme_override_font_sizes/font_size = 10
 text = "Credits"
 
 [node name="CreditsMenu" parent="." unique_id=1113627153 instance=ExtResource("4_744d7")]
+visible = false
 layout_mode = 1
+
+[node name="AudioSettingsMenu" parent="." unique_id=1018510818 node_paths=PackedStringArray("_mainMenu") instance=ExtResource("5_k8um8")]
+visible = false
+layout_mode = 1
+_mainMenu = NodePath("..")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=45307956]
+stream = ExtResource("6_jex3y")
+autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]
 [connection signal="pressed" from="MarginContainer/NinePatchRect/PlayButton" to="." method="OnPlayButtonPressed"]

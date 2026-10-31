@@ -11,25 +11,39 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1686819095]
-layout_mode = 0
-offset_left = -5.0
-offset_top = -44.0
-offset_right = 309.0
-offset_bottom = 227.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.0
+offset_top = -135.5
+offset_right = 157.0
+offset_bottom = 135.5
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("1_211g1")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1268388902]
-layout_mode = 0
-offset_left = -5.0
-offset_top = 2.0
-offset_right = 317.0
-offset_bottom = 183.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.0
+offset_top = -90.5
+offset_right = 143.0
+offset_bottom = 90.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=761813188]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
 size_flags_vertical = 3
 size_flags_stretch_ratio = 10.4
 theme_override_constants/separation = 20
@@ -59,6 +73,37 @@ text = "Composer
 TheoJ"
 horizontal_alignment = 1
 
+[node name="Label7" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1104096644]
+layout_mode = 2
+text = "(First Room – Jail Theme) 
+Minimal Piano Background 
+by TheoJT -- 
+https://freesound.org
+/s/727437/ 
+-- License: Attribution 4.0"
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=878813261]
+layout_mode = 2
+text = "(Second Room/
+Main Menu Theme) 
+Harmonic Ambient 
+Classical Theme 
+by TheoJT -- 
+https://freesound.org/s/698281/ 
+-- License: Attribution 4.0"
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=59452181]
+layout_mode = 2
+text = "(­Third Room Theme) 
+Powerful Strings 
+by TheoJT 
+-- https://freesound.org/
+s/510805/ 
+-- License: Attribution 4.0 "
+horizontal_alignment = 1
+
 [node name="Label5" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=372359678]
 layout_mode = 2
 text = "Sound Effect Designers
@@ -66,9 +111,42 @@ straynerd
 moddyfingers"
 horizontal_alignment = 1
 
+[node name="Label10" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=871850987]
+layout_mode = 2
+text = "(Walking) 
+walking metal stairs 
+OWI.wav 
+by straynerd -- 
+https://freesound.org
+/s/656376/ 
+-- License: 
+Attribution NonCommercial 4.0"
+horizontal_alignment = 1
+
+[node name="Label11" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=177463280]
+layout_mode = 2
+text = "(Charging) 
+Horse (Galloping) 
+by moodyfingers -- 
+https://freesound.org
+/s/717604/ 
+-- License: Attribution 4.0"
+horizontal_alignment = 1
+
 [node name="Label6" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1665286873]
 layout_mode = 2
 text = "Font Artist
 ColorSwitchFan25
+"
+horizontal_alignment = 1
+
+[node name="Label12" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1278548813]
+layout_mode = 2
+text = "Pixel Script Font - 
+https://fontstruct.com/fonts
+tructions/show/
+1494201/pixel-script-3 
+-- Creative Commons (by-sa) 
+Attribution Share Alike
 "
 horizontal_alignment = 1

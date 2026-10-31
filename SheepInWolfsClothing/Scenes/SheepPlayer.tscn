@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dsnntn0tygq8t" path="res://Sprites (New)/Player/SheepJump.png" id="3_rc3s7"]
 [ext_resource type="Texture2D" uid="uid://his8l4asmnfg" path="res://Sprites (New)/Player/SheepWalk.png" id="4_qfxsk"]
 [ext_resource type="Script" uid="uid://dx0r5dlbpc57l" path="res://Scripts/Player/PlayerAnimationController.cs" id="6_riicm"]
+[ext_resource type="AudioStream" uid="uid://dl6fhkoah50wj" path="res://Sounds/SFX/PlayerWalking.wav" id="8_wwo2x"]
+[ext_resource type="AudioStream" uid="uid://d28a5b2k0ui83" path="res://Sounds/SFX/PlayerCharging.wav" id="9_a5c0v"]
 
 [sub_resource type="Animation" id="Animation_a5c0v"]
 resource_name = "ChargeReadyLeft"
@@ -1011,7 +1013,7 @@ states/Start/position = Vector2(98, 185)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_tsig3")
 states/Walk/position = Vector2(452, 254)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_6bd04"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_mbux3"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_ry64c"), "ChargeRun", "Idle", SubResource("AnimationNodeStateMachineTransition_2aw7e"), "ChargeRun", "JumpReady", SubResource("AnimationNodeStateMachineTransition_n8uq3"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_sr4h7"), "Walk", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_w63vb"), "Idle", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_fo6gq"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "Idle", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dcono"), "Walk", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_eu1fl"), "ChargeRun", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_uvhm5"), "ChargeStart", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dcc2p"), "ChargeReady", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dw0cr")]
-graph_offset = Vector2(230.44354, 52.11023)
+graph_offset = Vector2(217.44354, 13.1102295)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376]
 collision_layer = 2
@@ -1052,6 +1054,8 @@ parameters/JumpReady/blend_position = 0.0
 parameters/Walk/blend_position = 0.0
 script = ExtResource("6_riicm")
 _playerController = NodePath("..")
+_walkingAudio = ExtResource("8_wwo2x")
+_chargingAudio = ExtResource("9_a5c0v")
 
 [node name="ChargeFrameBufferTimer" type="Timer" parent="." unique_id=1475542879]
 wait_time = 0.15
@@ -1060,6 +1064,8 @@ one_shot = true
 [node name="JumpFrameBufferTimer" type="Timer" parent="." unique_id=1097810955]
 wait_time = 0.15
 one_shot = true
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=156669753]
 
 [connection signal="timeout" from="ChargeFrameBufferTimer" to="." method="OnChargeFrameBufferTimeout"]
 [connection signal="timeout" from="JumpFrameBufferTimer" to="." method="OnJumpFrameBufferTimeout"]

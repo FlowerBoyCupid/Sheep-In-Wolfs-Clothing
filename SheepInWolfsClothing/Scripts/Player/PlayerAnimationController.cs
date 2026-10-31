@@ -8,12 +8,12 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: PlayerAnimationController.cs */
-/* Last Modified: October 26, 2026 */
-/* Version: 0.3.1.2 */
-/* Previous Version: 0.1.0.0 */
-/* Purpose: Handles player animation. */
-/* Version Changes: Renamed variables to match standard and
-fixed a bug where charge start would be skipped. */
+/* Last Modified: October 30, 2026 */
+/* Version: 0.4.0.0 */
+/* Previous Version: 0.3.1.2 */
+/* Purpose: Handles player animation and audio. */
+/* Version Changes: Added sound effects for charging and
+walking. */
 /***********************************************************/
 
 // Spent a ton of time messing around to attempt to fix a charge timing issue only to figure only apparentally the animations going into ChargeStart need to be at sync 
@@ -21,6 +21,7 @@ fixed a bug where charge start would be skipped. */
 
 using Godot;
 using System;
+using System.Reflection.Metadata;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
@@ -29,9 +30,14 @@ public partial class PlayerAnimationController : AnimationTree
 	[Export]
 	private CharacterController _playerController;
 
+	[Export]
+	private AudioStream _walkingAudio;
+	[Export]
+	private AudioStream _chargingAudio;
+
 	public bool XisMoving;
 
-	public float FreefallThresholdVelocity = CharacterController.PixelsPerMeter * 4f;
+	public float FreefallThresholdVelocity = CharacterController.PixelsPerMeter * 12f;
 
 	public float YmovementSpeed;
 
@@ -41,7 +47,12 @@ public partial class PlayerAnimationController : AnimationTree
 	public bool IsCharging = false;
 	public bool IsChargingStopped = false; 
 	public bool IsChargeRunning = false;
-	public bool FakeAss = false;
+
+	private bool _walkingPlayerFinished = true;
+	private bool _chargeRunningPlayerFinished = true;
+
+	private OneshotAudio _walkingPlayer;
+	private OneshotAudio _chargeRunningPlayer;
 
 
 	/*************************************************************************/
@@ -75,13 +86,6 @@ public partial class PlayerAnimationController : AnimationTree
 		_playerController.ReleasedCharge -= ReleaseCharge;
 		_playerController.StoppedChargeRun -= StopCharge;
 	}
-
-    public override void _PhysicsProcess(double delta)
-    {
-        AnimationNodeStateMachinePlayback currentAnimationState = (AnimationNodeStateMachinePlayback) Get("parameters/playback");
-
-		GD.Print(currentAnimationState.GetCurrentNode() + " " + currentAnimationState.GetCurrentLength());
-    }
 
 	/*************************************************************************/
 	/* */
@@ -117,6 +121,62 @@ public partial class PlayerAnimationController : AnimationTree
 		{
 			IsJumping = false;
 			IsChargingStopped = false;
+		}
+
+		// https://www.reddit.com/r/godot/comments/v1kvv2/how_to_get_the_name_of_current_playing_animation/
+		// Author: u/Druvsaft
+		// Date Acessed: 10/30/26
+		AnimationNodeStateMachinePlayback currentAnimationState = (AnimationNodeStateMachinePlayback) Get("parameters/playback");
+
+		if (currentAnimationState.GetCurrentNode() == "Walk" && _walkingPlayerFinished)
+		{
+			// If noise is playing, terminate other noises
+			if (!_chargeRunningPlayerFinished)
+			{
+				GetNode<OneshotAudio>("chargeRunningPlayer").TerminateObject();
+
+				ChargeRunningPlayerFinished();
+			}
+
+			OneshotAudio walkingPlayer = new OneshotAudio();
+
+            AddChild(walkingPlayer);
+
+            walkingPlayer.InitializeObject(_walkingAudio, "SFX", "walkingPlayer");
+			walkingPlayer.Finished += WalkingPlayerFinished;
+
+			_walkingPlayerFinished = false;
+		}
+		else if (currentAnimationState.GetCurrentNode() == "ChargeRun" && _chargeRunningPlayerFinished)
+		{
+			// If noise is playing, terminate other noises
+			if (!_walkingPlayerFinished)
+			{
+				GetNode<OneshotAudio>("walkingPlayer").TerminateObject();
+
+				WalkingPlayerFinished();
+			}
+
+			OneshotAudio chargeRunningPlayer = new OneshotAudio();
+
+            AddChild(chargeRunningPlayer);
+
+            chargeRunningPlayer.InitializeObject(_chargingAudio, "SFX", "chargeRunningPlayer");
+			chargeRunningPlayer.Finished += ChargeRunningPlayerFinished;
+
+			_chargeRunningPlayerFinished = false;
+		}
+		else if (currentAnimationState.GetCurrentNode() != "Walk" && !_walkingPlayerFinished)
+		{
+			GetNode<OneshotAudio>("walkingPlayer").TerminateObject();
+
+			WalkingPlayerFinished();
+		}
+		else if (currentAnimationState.GetCurrentNode() != "ChargeRun" && !_chargeRunningPlayerFinished)
+		{
+			GetNode<OneshotAudio>("chargeRunningPlayer").TerminateObject();
+
+			ChargeRunningPlayerFinished();
 		}
 	}
 
@@ -172,4 +232,13 @@ public partial class PlayerAnimationController : AnimationTree
 		IsChargingStopped = true;
 	}
 
+	private void WalkingPlayerFinished()
+	{
+		_walkingPlayerFinished = true;
+	}
+
+	private void ChargeRunningPlayerFinished()
+	{
+		_chargeRunningPlayerFinished = true;
+	}
 }

@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://c5vwg00n5atdu"]
+
+[ext_resource type="Script" uid="uid://bm0x6orfpy850" path="res://Scripts/UI/AudioSettingsMenu.cs" id="1_3wbm1"]
+[ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_22056"]
+[ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="2_3wbm1"]
+[ext_resource type="AudioStream" uid="uid://cgdsem6iwe50y" path="res://Sounds/Music/SecondRoomMainMenuMusic.wav" id="4_xv4su"]
+
+[node name="AudioSettingsMenu" type="Control" unique_id=278496631 node_paths=PackedStringArray("_sfxSlider", "_musicSlider")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3wbm1")
+_sfxSlider = NodePath("MarginContainer/NinePatchRect/SFXContainer/SFXSlider")
+_musicSlider = NodePath("MarginContainer/NinePatchRect/MusicContainer/MusicSlider")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=579273460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=800123039]
+layout_mode = 2
+texture = ExtResource("1_22056")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/NinePatchRect" unique_id=1355680946]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme = ExtResource("2_3wbm1")
+text = "Audio Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SFXContainer" type="MarginContainer" parent="MarginContainer/NinePatchRect" unique_id=223383566]
+propagate_maximum_size = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 35.0
+offset_right = 304.0
+offset_bottom = 75.0
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/SFXContainer" unique_id=2033094932]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "SFX Volume"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="MarginContainer/NinePatchRect/SFXContainer" unique_id=644533801]
+layout_mode = 2
+size_flags_vertical = 8
+min_value = -20.0
+max_value = 0.0
+
+[node name="MusicContainer" type="MarginContainer" parent="MarginContainer/NinePatchRect" unique_id=1986040742]
+propagate_maximum_size = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 82.0
+offset_right = 305.0
+offset_bottom = 128.0
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/MusicContainer" unique_id=463295296]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/NinePatchRect/MusicContainer" unique_id=1038517362]
+layout_mode = 2
+size_flags_vertical = 8
+min_value = -20.0
+max_value = 0.0
+
+[node name="MainMenuButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=1314322601]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -68.0
+offset_right = 69.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Return to Main Menu"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=930771639]
+stream = ExtResource("4_xv4su")
+volume_db = -40.0
+autoplay = true
+bus = &"Music"
+
+[connection signal="value_changed" from="MarginContainer/NinePatchRect/SFXContainer/SFXSlider" to="." method="OnSFXSliderValueChanged"]
+[connection signal="value_changed" from="MarginContainer/NinePatchRect/MusicContainer/MusicSlider" to="." method="OnMusicSliderValueChanged"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/MainMenuButton" to="." method="OnMainMenuButtonPressed"]
