@@ -1027,7 +1027,7 @@ libraries/ = SubResource("AnimationLibrary_lwxoj")
 position = Vector2(0, -16)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_u25bn")
-target_position = Vector2(9.536743e-07, 20)
+target_position = Vector2(9.536743e-07, 15.999999)
 
 [node name="BodyCollisionBox" type="CollisionShape2D" parent="." unique_id=1871119982]
 position = Vector2(-1.5, -14.5)

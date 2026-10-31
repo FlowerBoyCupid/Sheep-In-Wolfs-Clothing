@@ -8,16 +8,22 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: CharacterController.cs */
-/* Last Modified: October 30, 2026 */
-/* Version: 0.4.0.0 */
-/* Previous Version: 0.2.1.0 */
+/* Last Modified: October 31, 2026 */
+/* Version: 0.4.1.0 */
+/* Previous Version: 0.4.0.0 */
 /* Purpose: Handles the player control and it's collisions. */
-/* Version Changes: Removed speed requirement on breaking
-walls and adjust acceleration for charging. */
+/* Version Changes: 
+- Fixed a bug in which non-breakable tiles
+neighboring the breakable tile could be erased. 
+
+- Fixed a bugin which the player could not go through multiple 
+breakable tiles in sucession which also now allows for a more
+acurrate shapecast. */
 /***********************************************************/
 
 using Godot;
 using System;
+using System.Diagnostics;
 using System.Net;
 using System.Numerics;
 using System.Reflection.Emit;
@@ -92,7 +98,7 @@ public partial class CharacterController : CharacterBody2D
 
 	/*************************************************************************/
 	/* */
-	/* Function name: _Ready */
+	/* Function name: _PhysicsProcess */
 	/* Description: Ran every physics tick. */
 	/* Parameters: double delta - the time between frames. */
 	/* Return Value: none */
@@ -210,25 +216,14 @@ public partial class CharacterController : CharacterBody2D
 		
 		Velocity = currentVelocity;
 
-		// If lost velocity (by colliding with a wall), cancel charge
-		// Timer prevents charge from immediately being cancelled
-		if (IsOnWall())
-		{	
-			IsCharging = false;
-
-			_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
-			_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
-
-			EmitSignal(SignalName.StoppedChargeRun);
-		}
-
 		if (!_movementLocked)
 		{
 			MoveAndSlide();
 		}
 
 		// Check for collision
-		CheckForCollision();
+		if (GetSlideCollisionCount() > 0)
+			CheckForCollision();
 	}
 
 	/*************************************************************************/
@@ -245,6 +240,8 @@ public partial class CharacterController : CharacterBody2D
 		// Date Accessed: 10/29/26
 		var collider = GetLastSlideCollision().GetCollider();
 
+		TileData currentTile = null;
+
 		// Check if collider tile map, if so get collided tile
 		if (collider != null && collider.IsClass("TileMapLayer"))
 		{
@@ -252,8 +249,10 @@ public partial class CharacterController : CharacterBody2D
 
 			Vector2I cellLocation = tileMapLayer.LocalToMap(GetLastSlideCollision().GetPosition());
 
-			TileData currentTile = tileMapLayer.GetCellTileData(cellLocation);
-				
+			currentTile = tileMapLayer.GetCellTileData(cellLocation);
+
+			GD.Print("cell collision" + cellLocation);
+
 			// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
 			// Date Accessed: 10/28/26
 			if (currentTile != null && (bool) currentTile.GetCustomData("danger"))
@@ -262,6 +261,21 @@ public partial class CharacterController : CharacterBody2D
 				// Reload the current level if danger encountered (ie. spikes)
 				GetTree().ReloadCurrentScene();
 			}
+		}
+
+		// If lost velocity (by colliding with a wall), cancel charge
+		// Timer prevents charge from immediately being cancelled
+		if (IsOnWall())
+		{	
+			if (currentTile != null && (bool) currentTile.GetCustomData("breakable"))
+				return;
+
+			IsCharging = false;
+
+			_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
+			_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
+
+			EmitSignal(SignalName.StoppedChargeRun);
 		}
 	}
 
@@ -326,8 +340,8 @@ public partial class CharacterController : CharacterBody2D
 				{
 					tileMapLayer.EraseCell(cellLocation);
 
-					// Erase cell below as well
-					if (tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)) != null)
+					// Erase cell above as well
+					if (tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)) != null && (bool) tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)).GetCustomData("breakable"))
 						tileMapLayer.EraseCell(cellLocation -  new Vector2I(0, 1));
 				}
 				else
