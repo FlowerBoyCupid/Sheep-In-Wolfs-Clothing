@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cw0blvqwmv5gc"
-path="res://.godot/imported/StandardPanel.png-9cb9b7f508e8b36bbd39bce4cd27792b.ctex"
+uid="uid://ykcixr074cvm"
+path="res://.godot/imported/UIPanelSprite2.png-09f7ead6170b4d03d6d5a0f2403d978e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/UI/Panels/StandardPanel.png"
-dest_files=["res://.godot/imported/StandardPanel.png-9cb9b7f508e8b36bbd39bce4cd27792b.ctex"]
+source_file="res://Sprites (New)/UI/UIPanelSprite2.png"
+dest_files=["res://.godot/imported/UIPanelSprite2.png-09f7ead6170b4d03d6d5a0f2403d978e.ctex"]
 
 [params]
 

@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://c2yy5rc3eyo0"]
 
 [ext_resource type="Script" uid="uid://bnf0vlsjcep1f" path="res://Scripts/UI/MainMenu.cs" id="1_t6w0q"]
-[ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="2_k8um8"]
-[ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="3_jex3y"]
+[ext_resource type="Texture2D" uid="uid://b8k0vhd7ii5hy" path="res://Sprites (New)/Parallax/Background/BackgroundSky.png" id="2_m48tj"]
+[ext_resource type="Texture2D" uid="uid://ykcixr074cvm" path="res://Sprites (New)/UI/UIPanelSprite2.png" id="3_m48tj"]
+[ext_resource type="Texture2D" uid="uid://c0mn3w7iio11s" path="res://Sprites (New)/UI/ButtonSprite.png" id="3_ynupv"]
 [ext_resource type="PackedScene" uid="uid://onig4ljw5a7m" path="res://Scenes/UI/CreditsMenu.tscn" id="4_744d7"]
-[ext_resource type="PackedScene" uid="uid://c5vwg00n5atdu" path="res://Scenes/UI/AudioSettingsMenu.tscn" id="5_k8um8"]
+[ext_resource type="FontFile" uid="uid://rkmt0r56bg5j" path="res://Sprites (New)/Fonts/pixel-script.otf/pixel-script.otf" id="4_kl3t2"]
+[ext_resource type="PackedScene" uid="uid://3fp1xjt75r8c" path="res://Scenes/UI/AudioSettingsMenu.tscn" id="5_k8um8"]
 [ext_resource type="AudioStream" uid="uid://cgdsem6iwe50y" path="res://Sounds/Music/SecondRoomMainMenuMusic.wav" id="6_jex3y"]
 
 [node name="Main Menu" type="Control" unique_id=278496631]
@@ -12,28 +14,171 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 25.0
+offset_right = -60.0
+offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_t6w0q")
 _mainGamePathName = "res://Scenes/MainGame.tscn"
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1772278471]
+scroll_offset = Vector2(143, 131)
+repeat_size = Vector2(64, 64)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=797316420]
+position = Vector2(96, 60)
+texture = ExtResource("2_m48tj")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=579273460]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=800123039]
 layout_mode = 2
-texture = ExtResource("2_k8um8")
+texture = ExtResource("3_m48tj")
 region_rect = Rect2(0, 0, 64, 64)
 patch_margin_left = 16
 patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
+
+[node name="ExitButton2" type="TextureButton" parent="MarginContainer/NinePatchRect" unique_id=381190241]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -40.0
+offset_right = -20.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("3_ynupv")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/ExitButton2" unique_id=841277589]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -6.5
+offset_right = 21.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("4_kl3t2")
+theme_override_font_sizes/font_size = 8
+text = "Exit Game"
+horizontal_alignment = 1
+
+[node name="PlayButton2" type="TextureButton" parent="MarginContainer/NinePatchRect" unique_id=55615573]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 40.0
+offset_right = 88.0
+offset_bottom = 74.0
+texture_normal = ExtResource("3_ynupv")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/PlayButton2" unique_id=581202016]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -6.5
+offset_right = 21.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("4_kl3t2")
+theme_override_font_sizes/font_size = 8
+text = "Play Game"
+horizontal_alignment = 1
+
+[node name="AudioSettingsButton2" type="TextureButton" parent="MarginContainer/NinePatchRect" unique_id=227270797]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_top = 40.0
+offset_right = -20.0
+offset_bottom = 74.0
+grow_horizontal = 0
+texture_normal = ExtResource("3_ynupv")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/AudioSettingsButton2" unique_id=317780860]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -6.5
+offset_right = 21.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("4_kl3t2")
+theme_override_font_sizes/font_size = 8
+text = "Audio Settings"
+horizontal_alignment = 1
+
+[node name="CreditsButton2" type="TextureButton" parent="MarginContainer/NinePatchRect" unique_id=577631025]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 88.0
+offset_bottom = -6.0
+grow_vertical = 0
+texture_normal = ExtResource("3_ynupv")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/CreditsButton2" unique_id=1379771638]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -6.5
+offset_right = 21.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("4_kl3t2")
+theme_override_font_sizes/font_size = 8
+text = "Credits"
+horizontal_alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/NinePatchRect" unique_id=1355680946]
 layout_mode = 1
@@ -42,86 +187,25 @@ anchor_right = 1.0
 offset_top = 8.0
 offset_bottom = 39.0
 grow_horizontal = 2
-theme = ExtResource("3_jex3y")
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("4_kl3t2")
 text = "Sheep in Wolf's Clothing"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="ExitButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=2002998639]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 0.65000004
-anchor_right = 0.7
-anchor_bottom = 0.86
-offset_left = 69.0
-offset_top = -7.800003
-offset_right = 69.0
-offset_bottom = -7.800003
-grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("3_jex3y")
-theme_override_font_sizes/font_size = 10
-text = "Exit"
-
-[node name="PlayButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=144271288]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 0.65000004
-anchor_right = 0.7
-anchor_bottom = 0.86
-offset_left = -84.0
-offset_top = -91.8
-offset_right = -84.0
-offset_bottom = -91.8
-grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("3_jex3y")
-theme_override_font_sizes/font_size = 10
-text = "Play"
-
-[node name="AudioSettingsButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=333492079]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 0.65000004
-anchor_right = 0.7
-anchor_bottom = 0.86
-offset_left = 72.0
-offset_top = -90.8
-offset_right = 72.0
-offset_bottom = -90.8
-grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("3_jex3y")
-theme_override_font_sizes/font_size = 10
-text = "Audio Settings"
-
-[node name="CreditsButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=91888757]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 0.65000004
-anchor_right = 0.7
-anchor_bottom = 0.86
-offset_left = -83.0
-offset_top = -5.800003
-offset_right = -83.0
-offset_bottom = -5.800003
-grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("3_jex3y")
-theme_override_font_sizes/font_size = 10
-text = "Credits"
 
 [node name="CreditsMenu" parent="." unique_id=1113627153 instance=ExtResource("4_744d7")]
 visible = false
 layout_mode = 1
 
-[node name="AudioSettingsMenu" parent="." unique_id=1018510818 node_paths=PackedStringArray("_mainMenu") instance=ExtResource("5_k8um8")]
+[node name="AudioSettingMenu" parent="." unique_id=504427334 node_paths=PackedStringArray("_mainMenu") instance=ExtResource("5_k8um8")]
 visible = false
 layout_mode = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 _mainMenu = NodePath("..")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=45307956]
@@ -129,7 +213,7 @@ stream = ExtResource("6_jex3y")
 autoplay = true
 bus = &"Music"
 
-[connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]
-[connection signal="pressed" from="MarginContainer/NinePatchRect/PlayButton" to="." method="OnPlayButtonPressed"]
-[connection signal="pressed" from="MarginContainer/NinePatchRect/AudioSettingsButton" to="." method="OnAudioSettingsButtonPressed"]
-[connection signal="pressed" from="MarginContainer/NinePatchRect/CreditsButton" to="." method="OnCreditsButtonPressed"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton2" to="." method="OnExitButtonPressed"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/PlayButton2" to="." method="OnPlayButtonPressed"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/AudioSettingsButton2" to="." method="OnAudioSettingsButtonPressed"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/CreditsButton2" to="." method="OnCreditsButtonPressed"]

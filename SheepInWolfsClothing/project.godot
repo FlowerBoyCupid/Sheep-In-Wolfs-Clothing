@@ -24,7 +24,7 @@ buses/default_bus_layout="uid://j47o06rds5yr"
 window/size/viewport_width=320
 window/size/viewport_height=180
 window/stretch/mode="viewport"
-window/stretch/aspect="expand"
+window/snap/snap_2d_transforms_to_pixel=false
 
 [dotnet]
 
@@ -33,6 +33,13 @@ project/assembly_name="Sidescroller TM"
 [global_group]
 
 Tilemap=""
+
+[gui]
+
+theme/default_font_antialiasing=0
+theme/default_font_hinting=0
+theme/default_font_subpixel_positioning=0
+theme/default_font_multichannel_signed_distance_field=true
 
 [input]
 
@@ -87,7 +94,11 @@ Pause={
 
 [rendering]
 
-textures/canvas_textures/default_texture_filter=3
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=true
+textures/decals/filter=0
+textures/light_projectors/filter=0
+2d/snap/snap_2d_transforms_to_pixel=true

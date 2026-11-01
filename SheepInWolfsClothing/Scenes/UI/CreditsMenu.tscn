@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://onig4ljw5a7m"]
 
-[ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_211g1"]
+[ext_resource type="Texture2D" uid="uid://ykcixr074cvm" path="res://Sprites (New)/UI/UIPanelSprite2.png" id="1_pv0cj"]
+[ext_resource type="FontFile" uid="uid://rkmt0r56bg5j" path="res://Sprites (New)/Fonts/pixel-script.otf/pixel-script.otf" id="2_jiqrb"]
 
 [node name="CreditsMenu" type="Control" unique_id=1113627153]
 layout_mode = 3
@@ -17,15 +18,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -157.0
-offset_top = -135.5
-offset_right = 157.0
-offset_bottom = 135.5
+offset_left = -140.0
+offset_top = -90.0
+offset_right = 140.0
+offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = ExtResource("1_211g1")
+texture = ExtResource("1_pv0cj")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1268388902]
 layout_mode = 1
@@ -34,10 +35,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -137.0
-offset_top = -90.5
-offset_right = 143.0
-offset_bottom = 90.5
+offset_left = -122.0
+offset_top = -77.0
+offset_right = 103.0
+offset_bottom = 77.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -46,16 +47,28 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 3
 size_flags_stretch_ratio = 10.4
+offset_transform_enabled = true
+offset_transform_position = Vector2(15, 0)
 theme_override_constants/separation = 20
 
 [node name="Label" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1036616670]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "Credits
 (Press Escape to Leave!)"
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=990658094]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "Director, Lead Artist, 
 Lead Programmer
 Dayton Hoban"
@@ -63,18 +76,33 @@ horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=931166140]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "Assistant Programmer
 Jacklitsch Bohdan"
 horizontal_alignment = 1
 
 [node name="Label4" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1440193173]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "Composer
 TheoJ"
 horizontal_alignment = 1
 
 [node name="Label7" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1104096644]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "(First Room – Jail Theme) 
 Minimal Piano Background 
 by TheoJT -- 
@@ -85,6 +113,11 @@ horizontal_alignment = 1
 
 [node name="Label8" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=878813261]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "(Second Room/
 Main Menu Theme) 
 Harmonic Ambient 
@@ -96,6 +129,11 @@ horizontal_alignment = 1
 
 [node name="Label5" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=372359678]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "Sound Effect Designers
 straynerd
 moddyfingers"
@@ -103,6 +141,11 @@ horizontal_alignment = 1
 
 [node name="Label10" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=871850987]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "(Walking) 
 walking metal stairs 
 OWI.wav 
@@ -115,6 +158,11 @@ horizontal_alignment = 1
 
 [node name="Label11" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=177463280]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "(Charging) 
 Horse (Galloping) 
 by moodyfingers -- 
@@ -125,6 +173,11 @@ horizontal_alignment = 1
 
 [node name="Label6" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1665286873]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "Font Artist
 ColorSwitchFan25
 "
@@ -132,6 +185,11 @@ horizontal_alignment = 1
 
 [node name="Label12" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1278548813]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 12
 text = "Pixel Script Font - 
 https://fontstruct.com/fonts
 tructions/show/

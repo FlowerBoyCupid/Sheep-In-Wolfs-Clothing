@@ -8,11 +8,12 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: GameManager.cs */
-/* Last Modified: October 31, 2026 */
-/* Version: 0.5.0.0 */
-/* Previous Version: 0.3.1.0 */
+/* Last Modified: November 1, 2026 */
+/* Version: 0.5.1.0 */
+/* Previous Version: 0.5.0.0 */
 /* Purpose: Handles the loading objects between scenes. */
-/* Version Changes: Added player hide function */
+/* Version Changes: Added functionality for reloading the
+current scene. */
 /***********************************************************/
 
 using Godot;
@@ -21,6 +22,7 @@ using System.Linq;
 using System.Xml;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Threading;
 
 public partial class GameManager : Node2D
 {
@@ -54,6 +56,11 @@ public partial class GameManager : Node2D
     [Export]
     private string _startingSceneName;
 
+    private string _previousScene;
+    private string _activeSceneName;
+
+    private bool _reloadingScene = false;
+
     /*************************************************************************/
 	/* */
 	/* Function name: _Ready */
@@ -66,6 +73,8 @@ public partial class GameManager : Node2D
 	{
         _loadManager.LoadedLevel += SwapActiveLevel;
         _loadManager.FinishedProcess += EndLoadingZone;
+
+        _playerController.RespawnPlayer += ReloadCurrentScene;
 
         _mainMenu = ResourceLoader.Load<PackedScene>(_mainMenuPathName);
 
@@ -93,6 +102,13 @@ public partial class GameManager : Node2D
 			GD.PrintErr("Main menu not found");
     }
 
+    public void ReloadCurrentScene()
+    {
+        _reloadingScene = true;
+
+        BeginLoadingZone(_activeSceneName);
+    }
+
     /*************************************************************************/
 	/* */
 	/* Function name: SwapActiveLevel */
@@ -110,7 +126,11 @@ public partial class GameManager : Node2D
 
         if (_activeZone != null)
         {
-            string previousScene = _activeZone.SceneFilePath;
+            if (!_reloadingScene)
+                _previousScene = _activeZone.SceneFilePath;
+            else
+                _reloadingScene = false;
+
             _activeZone.EnteredPortal -= BeginLoadingZone;
             _activeZone.QueueFree();
 
@@ -119,9 +139,10 @@ public partial class GameManager : Node2D
             foreach (ZonePortal zonePortal in nouveauZone.ZonePortals)
             {
                 // Connect the spawn point to the corresponding portal
-                if (zonePortal.ConnectedScene == previousScene)
+                if (zonePortal.ConnectedScene == _previousScene)
                 {
                     _spawnPoint = zonePortal.SpawnPoint;
+
                     break;
                 }
             }
@@ -144,6 +165,14 @@ public partial class GameManager : Node2D
         _playerController.GlobalPosition = _spawnPoint.GlobalPosition;
     }
 
+    /*************************************************************************/
+	/* */
+	/* Function name: HidePlayer */
+	/* Description: Hides the player. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public void HidePlayer()
     {
         _playerController.Visible = false;
@@ -169,6 +198,9 @@ public partial class GameManager : Node2D
             _playerController.Visible = true;
             return;
         }
+
+        _activeSceneName = anticipatedScene;
+
         // Need to do this becasue of the Instantiate Call's mechanics
         //! If more than just the player risks collision, need to rework
         //! Also, hard-coding collision layer sucks, but oh well

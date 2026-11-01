@@ -8,12 +8,11 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: CharacterController.cs */
-/* Last Modified: October 31, 2026 */
-/* Version: 0.5.0.0 */
-/* Previous Version: 0.4.1.2 */
+/* Last Modified: Novemeber 1, 2026 */
+/* Version: 0.5.1.0 */
+/* Previous Version: 0.5.0.0 */
 /* Purpose: Handles the player control and it's collisions. */
-/* Version Changes: Abadonded idea of having spikes share
-the tilemap; it just caused too many collision isses. */
+/* Version Changes: Fixed player to respawn in correct level */
 /***********************************************************/
 
 using Godot;
@@ -41,6 +40,9 @@ public partial class CharacterController : CharacterBody2D
 
 	[Signal]
 	public delegate void StoppedChargeRunEventHandler();
+
+	[Signal]
+	public delegate void RespawnPlayerEventHandler();
 
 	public const float PixelsPerMeter = 16;
 	public const float MHorizonalSpeed = 10f;
@@ -240,7 +242,14 @@ public partial class CharacterController : CharacterBody2D
 				// Author: ponyponyaya
 				if (collider.IsInGroup("Danger"))
 				{
-					GetTree().ReloadCurrentScene();
+					IsCharging = false;
+
+					_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
+					_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
+
+					EmitSignal(SignalName.StoppedChargeRun);
+
+					EmitSignal(SignalName.RespawnPlayer);
 				}
 			}
 		}

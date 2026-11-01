@@ -46,7 +46,7 @@ public partial class MainMenu : Control
 		_mainGame = ResourceLoader.Load<PackedScene>(_mainGamePathName);
 
 		_creditsMenu = GetNode<Control>("CreditsMenu");
-		// _audioSettingsMenu = GetNode<Control>("AudioSettingsMenu");
+		_audioSettingsMenu = GetNode<Control>("AudioSettingsMenu");
 		_mainMenu = GetNode<MarginContainer>("MarginContainer");
 
 		if (_creditsMenu != null)

@@ -1,18 +1,24 @@
 [gd_scene format=3 uid="uid://bp7a0ajloadwg"]
 
-[ext_resource type="Texture2D" uid="uid://cw0blvqwmv5gc" path="res://Sprites/UI/Panels/StandardPanel.png" id="1_8uhfr"]
 [ext_resource type="Script" uid="uid://b0h5mjvtvjr5v" path="res://Scripts/UI/PauseHandler.cs" id="1_cjlot"]
 [ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="2_cjlot"]
+[ext_resource type="Texture2D" uid="uid://ykcixr074cvm" path="res://Sprites (New)/UI/UIPanelSprite2.png" id="2_e23kk"]
+[ext_resource type="FontFile" uid="uid://rkmt0r56bg5j" path="res://Sprites (New)/Fonts/pixel-script.otf/pixel-script.otf" id="4_e23kk"]
+[ext_resource type="Texture2D" uid="uid://c0mn3w7iio11s" path="res://Sprites (New)/UI/ButtonSprite.png" id="4_n0gww"]
+
+[sub_resource type="Theme" id="Theme_u25bn"]
 
 [node name="PauseScreen" type="Control" unique_id=1281134978]
 process_mode = 2
+texture_filter = 1
 layout_mode = 3
-anchor_right = 0.49100003
-anchor_bottom = 0.41700003
-offset_left = 81.0
-offset_top = 41.0
-offset_right = 80.87999
-offset_bottom = 40.939995
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = 40.0
+offset_right = -96.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cjlot")
@@ -22,13 +28,12 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=945984718]
 layout_mode = 2
-texture = ExtResource("1_8uhfr")
+texture = ExtResource("2_e23kk")
 region_rect = Rect2(0, 0, 64, 64)
 patch_margin_left = 16
 patch_margin_top = 16
@@ -36,49 +41,96 @@ patch_margin_right = 16
 patch_margin_bottom = 16
 
 [node name="Label" type="Label" parent="MarginContainer/NinePatchRect" unique_id=509741239]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 8.0
-offset_bottom = 39.0
+offset_top = 5.0
+offset_bottom = 29.0
 grow_horizontal = 2
 theme = ExtResource("2_cjlot")
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("4_e23kk")
+theme_override_font_sizes/font_size = 16
 text = "Paused"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ExitButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=1915229843]
+[node name="ExitButton" type="TextureButton" parent="MarginContainer/NinePatchRect" unique_id=932422017]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 0.65000004
-anchor_right = 0.7
-anchor_bottom = 0.86
-offset_left = -3.1000023
-offset_top = 0.44999695
-offset_right = -3.0999985
-offset_bottom = 0.44999695
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.5
+offset_top = 12.0
+offset_right = 25.5
+offset_bottom = 37.5
 grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("2_cjlot")
-theme_override_font_sizes/font_size = 10
-text = "Exit"
+grow_vertical = 2
+texture_normal = ExtResource("4_n0gww")
+stretch_mode = 0
 
-[node name="MainMenuButton" type="Button" parent="MarginContainer/NinePatchRect" unique_id=1247490632]
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/ExitButton" unique_id=518944271]
+texture_filter = 1
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 0.65000004
-anchor_right = 0.7
-anchor_bottom = 0.86
-offset_left = -4.100006
-offset_top = -30.550003
-offset_right = -4.100006
-offset_bottom = -30.550003
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.0
+offset_top = -5.75
+offset_right = 7.0
+offset_bottom = 4.25
 grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("2_cjlot")
-theme_override_font_sizes/font_size = 10
+grow_vertical = 2
+theme = SubResource("Theme_u25bn")
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("4_e23kk")
+theme_override_font_sizes/font_size = 8
+text = "Exit  Game"
+
+[node name="MainMenuButton" type="TextureButton" parent="MarginContainer/NinePatchRect" unique_id=1995769366]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.5
+offset_top = -18.0
+offset_right = 25.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "
+"
+texture_normal = ExtResource("4_n0gww")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/MainMenuButton" unique_id=2089643322]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.25
+offset_top = -5.75
+offset_right = 17.75
+offset_bottom = 4.25
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_u25bn")
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("4_e23kk")
+theme_override_font_sizes/font_size = 8
 text = "Main Menu"
 
 [connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]
