@@ -8,11 +8,11 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: GameManager.cs */
-/* Last Modified: October 30, 2026 */
-/* Version: 0.3.1.0 */
-/* Previous Version: 0.3.0.0 */
+/* Last Modified: October 31, 2026 */
+/* Version: 0.5.0.0 */
+/* Previous Version: 0.3.1.0 */
 /* Purpose: Handles the loading objects between scenes. */
-/* Version Changes: Moved pause handling to pause function. */
+/* Version Changes: Added player hide function */
 /***********************************************************/
 
 using Godot;
@@ -142,6 +142,11 @@ public partial class GameManager : Node2D
         _activeZone.EnteredPortal += BeginLoadingZone;
         _cameraController.SwitchZone(_activeZone.CameraZone);
         _playerController.GlobalPosition = _spawnPoint.GlobalPosition;
+    }
+
+    public void HidePlayer()
+    {
+        _playerController.Visible = false;
     }
 
     /*************************************************************************/

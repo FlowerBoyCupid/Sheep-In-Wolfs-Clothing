@@ -39,8 +39,8 @@ process_mode = 1
 visible = false
 _gameManager = NodePath("../..")
 
-[node name="Win Screen" parent="GUI" unique_id=1436118704 node_paths=PackedStringArray("_gameManager") instance=ExtResource("5_321ql")]
-process_mode = 2
+[node name="Win Screen" parent="GUI" unique_id=1436118704 node_paths=PackedStringArray("_gameManager") groups=["WinScreen"] instance=ExtResource("5_321ql")]
+process_mode = 3
 visible = false
 _gameManager = NodePath("../..")
 

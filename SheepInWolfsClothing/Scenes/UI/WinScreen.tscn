@@ -82,5 +82,5 @@ theme = ExtResource("2_82r0j")
 theme_override_font_sizes/font_size = 10
 text = "Exit"
 
-[connection signal="pressed" from="MarginContainer/NinePatchRect/MainMenuButton" to="." method="OnMainMenuButton"]
+[connection signal="pressed" from="MarginContainer/NinePatchRect/MainMenuButton" to="." method="OnMainMenuButtonPressed"]
 [connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]

@@ -9,11 +9,11 @@
 /* Assignment: Solo Project */
 /* Filename: CharacterController.cs */
 /* Last Modified: October 31, 2026 */
-/* Version: 0.4.1.2 */
-/* Previous Version: 0.4.1.1 */
+/* Version: 0.5.0.0 */
+/* Previous Version: 0.4.1.2 */
 /* Purpose: Handles the player control and it's collisions. */
-/* Version Changes: IM GOING TO GO INSANE. IT SHOULD BE FIXED
-NOW FINALLY. SOME COLLISION IS NOW HANDLED BY SHAPECAST. */
+/* Version Changes: Abadonded idea of having spikes share
+the tilemap; it just caused too many collision isses. */
 /***********************************************************/
 
 using Godot;
@@ -216,7 +216,7 @@ public partial class CharacterController : CharacterBody2D
 			MoveAndSlide();
 		}
 		
-		if (GetLastSlideCollision != null)
+		if (GetSlideCollisionCount() > 0)
 			CheckForCollision();
 	}
 
@@ -230,29 +230,18 @@ public partial class CharacterController : CharacterBody2D
 	/************************************************************************/
 	private void CheckForCollision()
 	{
-		var collider = GetLastSlideCollision().GetCollider();
-
-		if (collider != null)
+		for (int n = 0; n < GetSlideCollisionCount(); n++)
 		{
-			if (collider.IsClass("TileMapLayer"))
+			Node collider = (Node) GetSlideCollision(n).GetCollider();
+
+			if (collider != null)
 			{
-				TileMapLayer tileMapLayer = (TileMapLayer) collider;
-
-				// TileMapLayer functions: https://docs.godotengine.org/en/stable/classes/class_tilemaplayer.html
-				// Date Accessed: 10/28/26
-				
-				Vector2I cellLocation = tileMapLayer.LocalToMap(tileMapLayer.ToLocal(GetLastSlideCollision().GetPosition()));
-				
-				// Due to collision point prioritizing the left then the floor (from my testing), to accurately detect
-				// left collisions while on the floor, the collision must be offset to the left tile (there is probably
-				// a better way to do this but idk man this works I think)
-				if (_playerSprite.FlipH && IsOnFloor())
-					cellLocation -= new Vector2I(1, 1);
-
-				TileData currentTile = tileMapLayer.GetCellTileData(cellLocation);
-
-				if ((bool) currentTile.GetCustomData("danger"))
+				// https://forum.godotengine.org/t/how-to-check-if-body-is-in-group-the-identifier-body-isnt-declared-in-the-current-scope/6205/2
+				// Author: ponyponyaya
+				if (collider.IsInGroup("Danger"))
+				{
 					GetTree().ReloadCurrentScene();
+				}
 			}
 		}
 	}
@@ -315,7 +304,7 @@ public partial class CharacterController : CharacterBody2D
 				// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
 				// Date Accessed: 10/28/26
 
-				// If player has charged to max and tile detected is breakable
+				// If player has charged and tile detected is breakable
 				if (IsCharging)
 				{
 					if (currentTile != null && (bool) currentTile.GetCustomData("breakable"))

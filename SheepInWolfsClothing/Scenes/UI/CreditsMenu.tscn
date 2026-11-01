@@ -94,16 +94,6 @@ https://freesound.org/s/698281/
 -- License: Attribution 4.0"
 horizontal_alignment = 1
 
-[node name="Label9" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=59452181]
-layout_mode = 2
-text = "(­Third Room Theme) 
-Powerful Strings 
-by TheoJT 
--- https://freesound.org/
-s/510805/ 
--- License: Attribution 4.0 "
-horizontal_alignment = 1
-
 [node name="Label5" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=372359678]
 layout_mode = 2
 text = "Sound Effect Designers
