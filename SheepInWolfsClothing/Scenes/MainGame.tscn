@@ -18,7 +18,7 @@ _zonesContainer = NodePath("LevelScenes")
 _playerController = NodePath("CharacterBody2D")
 _cameraController = NodePath("MainCamera")
 _mainMenuPathName = "res://Scenes/UI/MainMenu.tscn"
-_startingSceneName = "res://Scenes/Playable Levels/RoomTwo.tscn"
+_startingSceneName = "res://Scenes/Playable Levels/RoomOne.tscn"
 
 [node name="LevelScenes" type="Node2D" parent="." unique_id=889528788]
 
