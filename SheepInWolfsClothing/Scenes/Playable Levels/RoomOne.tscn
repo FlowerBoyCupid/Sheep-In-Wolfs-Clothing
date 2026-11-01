@@ -20,7 +20,6 @@ ZoneBoundary = NodePath("CameraZone")
 ZonePortals = [NodePath("Portals/LeftPortal"), NodePath("Portals/RightPortal")]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1713554820]
-visible = false
 scroll_scale = Vector2(0.85, 1)
 
 [node name="BackgroundTilemap" type="TileMapLayer" parent="Parallax2D" unique_id=1780087244]

@@ -582,8 +582,6 @@ _data = {
 &"WalkRight": SubResource("Animation_wwo2x")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u25bn"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ktvqs"]
 size = Vector2(28, 29)
 
@@ -1015,19 +1013,16 @@ states/Walk/position = Vector2(452, 254)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_h13lf"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_riicm"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_tsig3"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_m07bo"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_liw3i"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_lwxoj"), "JumpDescend", "Walk", SubResource("AnimationNodeStateMachineTransition_f1qtq"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "JumpPeak", "Walk", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_6bd04"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_mbux3"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_ry64c"), "ChargeRun", "Idle", SubResource("AnimationNodeStateMachineTransition_2aw7e"), "ChargeRun", "JumpReady", SubResource("AnimationNodeStateMachineTransition_n8uq3"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_sr4h7"), "Walk", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_w63vb"), "Idle", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_fo6gq"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "Idle", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dcono"), "Walk", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_eu1fl"), "ChargeRun", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_uvhm5"), "ChargeStart", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dcc2p"), "ChargeReady", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dw0cr")]
 graph_offset = Vector2(217.44354, 13.1102295)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gs0y"]
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376]
 collision_layer = 2
 collision_mask = 41
+safe_margin = 0.2
 script = ExtResource("1_p3pgs")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=352052382]
 libraries/ = SubResource("AnimationLibrary_lwxoj")
-
-[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=258571229]
-position = Vector2(0, -16)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_u25bn")
-target_position = Vector2(9.536743e-07, 15.999999)
 
 [node name="BodyCollisionBox" type="CollisionShape2D" parent="." unique_id=1871119982]
 position = Vector2(-1, -14.5)
@@ -1065,6 +1060,12 @@ wait_time = 0.15
 one_shot = true
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=156669753]
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1232003146]
+position = Vector2(0, -16)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_3gs0y")
+target_position = Vector2(0, 20)
 
 [connection signal="timeout" from="ChargeFrameBufferTimer" to="." method="OnChargeFrameBufferTimeout"]
 [connection signal="timeout" from="JumpFrameBufferTimer" to="." method="OnJumpFrameBufferTimeout"]
