@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://onig4ljw5a7m"]
 
 [ext_resource type="Texture2D" uid="uid://ykcixr074cvm" path="res://Sprites (New)/UI/UIPanelSprite2.png" id="1_pv0cj"]
-[ext_resource type="FontFile" uid="uid://rkmt0r56bg5j" path="res://Sprites (New)/Fonts/pixel-script.otf/pixel-script.otf" id="2_jiqrb"]
+[ext_resource type="FontFile" uid="uid://vl7hw5jmhnhs" path="res://Sprites (New)/Fonts/pixel-musketeer-font/PixelMusketeer-vEXO.ttf" id="2_jiqrb"]
 
 [node name="CreditsMenu" type="Control" unique_id=1113627153]
 layout_mode = 3
@@ -35,9 +35,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -122.0
+offset_left = -121.0
 offset_top = -77.0
-offset_right = 103.0
+offset_right = 104.0
 offset_bottom = 77.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -57,7 +57,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "Credits
 (Press Escape to Leave!)"
 horizontal_alignment = 1
@@ -68,7 +68,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "Director, Lead Artist, 
 Lead Programmer
 Dayton Hoban"
@@ -80,7 +80,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "Assistant Programmer
 Jacklitsch Bohdan"
 horizontal_alignment = 1
@@ -91,7 +91,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "Composer
 TheoJ"
 horizontal_alignment = 1
@@ -102,7 +102,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "(First Room – Jail Theme) 
 Minimal Piano Background 
 by TheoJT -- 
@@ -117,7 +117,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "(Second Room/
 Main Menu Theme) 
 Harmonic Ambient 
@@ -133,7 +133,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "Sound Effect Designers
 straynerd
 moddyfingers"
@@ -145,7 +145,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "(Walking) 
 walking metal stairs 
 OWI.wav 
@@ -162,7 +162,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "(Charging) 
 Horse (Galloping) 
 by moodyfingers -- 
@@ -177,9 +177,10 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
-text = "Font Artist
+theme_override_font_sizes/font_size = 13
+text = "Font Artists
 ColorSwitchFan25
+Pixel Sagas
 "
 horizontal_alignment = 1
 
@@ -189,12 +190,30 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("2_jiqrb")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = "Pixel Script Font - 
 https://fontstruct.com/fonts
 tructions/show/
 1494201/pixel-script-3 
 -- Creative Commons (by-sa) 
 Attribution Share Alike
+by ColorSwicthFan25
+"
+horizontal_alignment = 1
+
+[node name="Label13" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=979490397]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
+theme_override_fonts/font = ExtResource("2_jiqrb")
+theme_override_font_sizes/font_size = 13
+text = "Pixel Musketeer Font - 
+https://www.font
+space.com/
+pixel-musketeer-font-f18097
+-- Freeware, commercial 
+use requires donation
+by Pixel Sagas
 "
 horizontal_alignment = 1

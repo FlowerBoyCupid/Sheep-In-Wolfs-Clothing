@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bchhkyn6g33f8" path="res://Scripts/UI/WinScreen.cs" id="1_82r0j"]
 [ext_resource type="Texture2D" uid="uid://ykcixr074cvm" path="res://Sprites (New)/UI/UIPanelSprite2.png" id="2_3i2rc"]
-[ext_resource type="Theme" uid="uid://dqp78qk4jbbqg" path="res://Sprites/UI/MenuTheme.tres" id="2_82r0j"]
 [ext_resource type="FontFile" uid="uid://rkmt0r56bg5j" path="res://Sprites (New)/Fonts/pixel-script.otf/pixel-script.otf" id="4_dhi7o"]
+[ext_resource type="FontFile" uid="uid://vl7hw5jmhnhs" path="res://Sprites (New)/Fonts/pixel-musketeer-font/PixelMusketeer-vEXO.ttf" id="5_3i2rc"]
 [ext_resource type="Texture2D" uid="uid://c0mn3w7iio11s" path="res://Sprites (New)/UI/ButtonSprite.png" id="5_nxle1"]
 
 [sub_resource type="Theme" id="Theme_i78rd"]
@@ -48,7 +48,6 @@ anchor_right = 1.0
 offset_top = 5.0
 offset_bottom = 29.0
 grow_horizontal = 2
-theme = ExtResource("2_82r0j")
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_fonts/font = ExtResource("4_dhi7o")
@@ -81,18 +80,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -7.0
-offset_top = -5.75
-offset_right = 7.0
-offset_bottom = 4.25
+offset_left = -22.0
+offset_top = -6.75
+offset_right = 23.0
+offset_bottom = 5.25
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_i78rd")
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
-theme_override_fonts/font = ExtResource("4_dhi7o")
-theme_override_font_sizes/font_size = 8
-text = "Exit  Game"
+theme_override_fonts/font = ExtResource("5_3i2rc")
+theme_override_font_sizes/font_size = 10
+text = "Exit Game"
 
 [node name="MainMenuButton" type="TextureButton" parent="MarginContainer/NinePatchRect" unique_id=1006636001]
 layout_mode = 1
@@ -120,17 +119,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -18.25
-offset_top = -5.75
-offset_right = 17.75
+offset_left = -25.0
+offset_top = -7.75
+offset_right = 24.0
 offset_bottom = 4.25
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_i78rd")
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
-theme_override_fonts/font = ExtResource("4_dhi7o")
-theme_override_font_sizes/font_size = 8
+theme_override_fonts/font = ExtResource("5_3i2rc")
+theme_override_font_sizes/font_size = 10
 text = "Main Menu"
 
 [connection signal="pressed" from="MarginContainer/NinePatchRect/ExitButton" to="." method="OnExitButtonPressed"]

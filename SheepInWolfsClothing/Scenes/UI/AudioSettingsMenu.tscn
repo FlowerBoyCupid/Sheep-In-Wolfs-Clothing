@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://rkmt0r56bg5j" path="res://Sprites (New)/Fonts/pixel-script.otf/pixel-script.otf" id="3_jdxfx"]
 [ext_resource type="PackedScene" uid="uid://onig4ljw5a7m" path="res://Scenes/UI/CreditsMenu.tscn" id="4_glgel"]
 [ext_resource type="Texture2D" uid="uid://c0mn3w7iio11s" path="res://Sprites (New)/UI/ButtonSprite.png" id="4_o544v"]
+[ext_resource type="FontFile" uid="uid://vl7hw5jmhnhs" path="res://Sprites (New)/Fonts/pixel-musketeer-font/PixelMusketeer-vEXO.ttf" id="4_qcgh1"]
 [ext_resource type="AudioStream" uid="uid://cgdsem6iwe50y" path="res://Sounds/Music/SecondRoomMainMenuMusic.wav" id="5_yh2ce"]
 
 [node name="AudioSettingMenu" type="Control" unique_id=278496631 node_paths=PackedStringArray("_sfxSlider", "_musicSlider")]
@@ -80,8 +81,8 @@ size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_constants/line_spacing = 3
-theme_override_fonts/font = ExtResource("3_jdxfx")
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("4_qcgh1")
+theme_override_font_sizes/font_size = 16
 text = "SFX Volume"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -112,8 +113,8 @@ size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_constants/line_spacing = 3
-theme_override_fonts/font = ExtResource("3_jdxfx")
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("4_qcgh1")
+theme_override_font_sizes/font_size = 16
 text = "Music Volume"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -142,7 +143,7 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -23.5
-offset_top = -7.75
+offset_top = -8.75
 offset_right = 23.5
 offset_bottom = 5.25
 grow_horizontal = 2
@@ -151,9 +152,9 @@ size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
 theme_override_constants/line_spacing = 3
-theme_override_fonts/font = ExtResource("3_jdxfx")
-theme_override_font_sizes/font_size = 8
-text = "Main Menu"
+theme_override_fonts/font = ExtResource("4_qcgh1")
+theme_override_font_sizes/font_size = 12
+text = "Return"
 horizontal_alignment = 1
 vertical_alignment = 1
 

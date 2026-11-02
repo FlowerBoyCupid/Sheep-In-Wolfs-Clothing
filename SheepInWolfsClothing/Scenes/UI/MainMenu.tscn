@@ -8,6 +8,7 @@
 [ext_resource type="FontFile" uid="uid://rkmt0r56bg5j" path="res://Sprites (New)/Fonts/pixel-script.otf/pixel-script.otf" id="4_kl3t2"]
 [ext_resource type="PackedScene" uid="uid://3fp1xjt75r8c" path="res://Scenes/UI/AudioSettingsMenu.tscn" id="5_k8um8"]
 [ext_resource type="AudioStream" uid="uid://cgdsem6iwe50y" path="res://Sounds/Music/SecondRoomMainMenuMusic.wav" id="6_jex3y"]
+[ext_resource type="FontFile" uid="uid://vl7hw5jmhnhs" path="res://Sprites (New)/Fonts/pixel-musketeer-font/PixelMusketeer-vEXO.ttf" id="6_ynupv"]
 
 [node name="Main Menu" type="Control" unique_id=278496631]
 layout_mode = 3
@@ -72,16 +73,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -21.0
-offset_top = -6.5
-offset_right = 21.0
-offset_bottom = 6.5
+offset_left = -27.0
+offset_top = -9.0
+offset_right = 28.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
-theme_override_fonts/font = ExtResource("4_kl3t2")
-theme_override_font_sizes/font_size = 8
+theme_override_fonts/font = ExtResource("6_ynupv")
+theme_override_font_sizes/font_size = 12
 text = "Exit Game"
 horizontal_alignment = 1
 
@@ -101,16 +102,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -21.0
-offset_top = -6.5
-offset_right = 21.0
-offset_bottom = 6.5
+offset_left = -29.0
+offset_top = -9.0
+offset_right = 29.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
-theme_override_fonts/font = ExtResource("4_kl3t2")
-theme_override_font_sizes/font_size = 8
+theme_override_fonts/font = ExtResource("6_ynupv")
+theme_override_font_sizes/font_size = 12
 text = "Play Game"
 horizontal_alignment = 1
 
@@ -134,17 +135,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -21.0
-offset_top = -6.5
-offset_right = 21.0
-offset_bottom = 6.5
+offset_left = -42.0
+offset_top = -9.0
+offset_right = 42.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
-theme_override_fonts/font = ExtResource("4_kl3t2")
-theme_override_font_sizes/font_size = 8
-text = "Audio Settings"
+theme_override_fonts/font = ExtResource("6_ynupv")
+theme_override_font_sizes/font_size = 12
+text = "Audio"
 horizontal_alignment = 1
 
 [node name="CreditsButton2" type="TextureButton" parent="MarginContainer/NinePatchRect" unique_id=577631025]
@@ -168,15 +169,15 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -21.0
-offset_top = -6.5
+offset_top = -8.0
 offset_right = 21.0
-offset_bottom = 6.5
+offset_bottom = 6.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.89411765, 0.6392157, 0.34509805, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0.33333334, 0.29803923)
-theme_override_fonts/font = ExtResource("4_kl3t2")
-theme_override_font_sizes/font_size = 8
+theme_override_fonts/font = ExtResource("6_ynupv")
+theme_override_font_sizes/font_size = 12
 text = "Credits"
 horizontal_alignment = 1
 
