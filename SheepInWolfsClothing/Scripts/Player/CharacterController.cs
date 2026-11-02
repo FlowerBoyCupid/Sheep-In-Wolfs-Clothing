@@ -218,6 +218,8 @@ public partial class CharacterController : CharacterBody2D
 			MoveAndSlide();
 		}
 		
+		// https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html
+		// Date Accessed: 10/31/26
 		if (GetSlideCollisionCount() > 0)
 			CheckForCollision();
 	}
@@ -300,13 +302,16 @@ public partial class CharacterController : CharacterBody2D
 				// TileMapLayer functions: https://docs.godotengine.org/en/stable/classes/class_tilemaplayer.htmlall
 				// Date Accessed: 10/28/26
 				
-				Vector2I cellLocation = tileMapLayer.LocalToMap(tileMapLayer.ToLocal(_playerRaycast.GetCollisionPoint(n)));
+				// https://forum.godotengine.org/t/confusing-tilemap-coordinates/57177/4
+				// Author: grulps
+				// Date Accessed: 11/2/26
+				Vector2I cellLocation = /* converts the local coordinate into a map tile coordinate */ tileMapLayer.LocalToMap(/* converts the global coordinates to the local tile map coordinates */ tileMapLayer.ToLocal(_playerRaycast.GetCollisionPoint(n)));
 
 				// I thought I didn't need this but now I do so uh sure
 				if (_playerSprite.FlipH)
 					cellLocation -= new Vector2I(1, 0);
 				
-				GD.Print(cellLocation);
+				//GD.Print(cellLocation);
 
 				TileData currentTile = tileMapLayer.GetCellTileData(cellLocation);
 				
@@ -316,6 +321,7 @@ public partial class CharacterController : CharacterBody2D
 				// If player has charged and tile detected is breakable
 				if (IsCharging)
 				{
+					// This probably would be better as a seperate tilemap layer for breakable walls
 					if (currentTile != null && (bool) currentTile.GetCustomData("breakable"))
 						tileMapLayer.EraseCell(cellLocation);
 					// Attempt to erase above tile as well
@@ -325,6 +331,7 @@ public partial class CharacterController : CharacterBody2D
 					if (tileMapLayer.GetCellTileData(cellLocation + new Vector2I(0, 1)) != null && (bool) tileMapLayer.GetCellTileData(cellLocation + new Vector2I(0, 1)).GetCustomData("breakable"))
 						tileMapLayer.EraseCell(cellLocation + new Vector2I(0, 1));
 					
+					// if player is still colliding with wall after tile erase, stop charging
 					if (IsOnWall())
 					{
 						IsCharging = false;
@@ -382,56 +389,6 @@ public partial class CharacterController : CharacterBody2D
 	{
 		IsCharging = true;
 	}
-
-	// Old CheckCollision()
-	/* https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html
-		// Date Accessed: 10/31/26
-		for (int n = 0; n < GetSlideCollisionCount(); n++)
-		{
-			var collider = GetSlideCollision(n).GetCollider();
-			
-			TileData currentTile;
-			Vector2I cellLocation;
-			TileMapLayer tileMapLayer;
-
-			// Check if collider tile map, if so get collided tile
-			if (collider != null && collider.IsClass("TileMapLayer"))
-			{
-				tileMapLayer = (TileMapLayer) collider;
-
-				cellLocation = tileMapLayer.LocalToMap(GetSlideCollision(n).GetPosition());
-
-				if (_playerSprite.FlipH)
-					cellLocation -= new Vector2I(1, 0);
-
-				currentTile = tileMapLayer.GetCellTileData(cellLocation);
-
-				// Get Custom Data: https://docs.godotengine.org/en/stable/classes/class_tiledata.html#class-tiledata-method-get-custom-data
-				// Date Accessed: 10/28/26
-				if (currentTile != null && (bool) currentTile.GetCustomData("danger"))
-				{
-					Visible = false;
-
-					// Reload the current level if danger encountered (ie. spikes)
-					GetTree().ReloadCurrentScene();
-				}
-				else if (currentTile == null)
-					return;
-			}
-			else
-				return;
-
-			// If lost velocity (by colliding with a wall), cancel charge
-			// Timer prevents charge from immediately being cancelled
-			if (IsOnWall())
-			{	
-				if ((bool) currentTile.GetCustomData("breakable"))
-				{
-					return;
-				}
-
-				
-			}*/
 }
 
 
