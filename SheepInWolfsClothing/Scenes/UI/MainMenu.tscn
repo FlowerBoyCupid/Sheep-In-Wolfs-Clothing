@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://cgdsem6iwe50y" path="res://Sounds/Music/SecondRoomMainMenuMusic.wav" id="6_jex3y"]
 [ext_resource type="FontFile" uid="uid://vl7hw5jmhnhs" path="res://Sprites (New)/Fonts/pixel-musketeer-font/PixelMusketeer-vEXO.ttf" id="6_ynupv"]
 
-[node name="Main Menu" type="Control" unique_id=278496631]
+[node name="Main Menu" type="Control" unique_id=278496631 node_paths=PackedStringArray("_creditsMenu", "_audioSettingsMenu", "_mainMenu")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +22,9 @@ offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_t6w0q")
+_creditsMenu = NodePath("CreditsMenu")
+_audioSettingsMenu = NodePath("AudioSettingMenu")
+_mainMenu = NodePath("MarginContainer")
 _mainGamePathName = "res://Scenes/MainGame.tscn"
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1772278471]

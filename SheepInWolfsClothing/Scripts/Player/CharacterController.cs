@@ -8,11 +8,11 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: CharacterController.cs */
-/* Last Modified: Novemeber 1, 2026 */
-/* Version: 0.5.1.0 */
-/* Previous Version: 0.5.0.0 */
-/* Purpose: Handles the player control and it's collisions. */
-/* Version Changes: Fixed player to respawn in correct level */
+/* Last Modified: Novemeber 6, 2026 */
+/* Version: 1.0.1.1 */
+/* Previous Version: 0.5.1.0 */
+/* Purpose: Changed children to export and changed Ready()
+to a null check fail safe */
 /***********************************************************/
 
 using Godot;
@@ -69,11 +69,15 @@ public partial class CharacterController : CharacterBody2D
 
 	public bool IsCharging {get; private set;}
 
+	[Export]
 	private Timer _jumpFrameBufferTimer;
+	[Export]
 	private Timer _chargeFrameBufferTimer;
 
+	[Export]
 	private ShapeCast2D _playerRaycast;
 
+	[Export]
 	private AnimatedSprite2D _playerSprite;
 
 
@@ -87,9 +91,17 @@ public partial class CharacterController : CharacterBody2D
 	/************************************************************************/
 	public override void _Ready()
 	{
-		_jumpFrameBufferTimer = GetNode<Timer>("JumpFrameBufferTimer");
-		_chargeFrameBufferTimer = GetNode<Timer>("ChargeFrameBufferTimer");
+		// In case export is unfilled
+		if (_jumpFrameBufferTimer == null)
+			_jumpFrameBufferTimer = GetNode<Timer>("JumpFrameBufferTimer");
+
+		if (_chargeFrameBufferTimer == null)
+			_chargeFrameBufferTimer = GetNode<Timer>("ChargeFrameBufferTimer");
+		
+		if (_playerRaycast == null)
 		_playerRaycast = GetNode<ShapeCast2D>("ShapeCast2D");
+
+		if (_playerSprite == null)
 		_playerSprite = GetNode<AnimatedSprite2D>("BodySprite");
 	}
 

@@ -152,3 +152,4 @@ tile_set = ExtResource("2_4dvk8")
 stream = ExtResource("4_7hiba")
 volume_db = -10.0
 autoplay = true
+bus = &"Music"

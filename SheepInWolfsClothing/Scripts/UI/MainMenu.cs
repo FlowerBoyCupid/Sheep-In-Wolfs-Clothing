@@ -7,12 +7,13 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: MainMenu.cs */
-/* Last Modified: October 30, 2026 */
-/* Version: 0.4.0.0 */
+/* Last Modified: November 6, 2026 */
+/* Version: 1.0.1.1 */
 /* Previous Version: 0.3.0.0 */
 /* Purpose: Handles the main menu and all functions tied
 to its buttons. */
-/* Version Changes: Added signal for audio settings menu */
+/* Version Changes: Changed variables to export and changed
+get node to null failsafe. */
 /***********************************************************/
 
 using Godot;
@@ -22,9 +23,12 @@ public partial class MainMenu : Control
 {	
 	private PackedScene _mainGame;
 
+	[Export]
 	private Control _creditsMenu;
+	[Export]
 	private Control _audioSettingsMenu;
 
+	[Export]
 	private MarginContainer _mainMenu;
 
 	[Export]
@@ -43,11 +47,17 @@ public partial class MainMenu : Control
 	/************************************************************************/
 	public override void _Ready()
 	{
-		_mainGame = ResourceLoader.Load<PackedScene>(_mainGamePathName);
+		if (_mainGame == null)
+			_mainGame = ResourceLoader.Load<PackedScene>(_mainGamePathName);
 
-		_creditsMenu = GetNode<Control>("CreditsMenu");
+		if (_creditsMenu == null)
+			_creditsMenu = GetNode<Control>("CreditsMenu");
+		
+		if (_audioSettingsMenu == null)
 		_audioSettingsMenu = GetNode<Control>("AudioSettingsMenu");
-		_mainMenu = GetNode<MarginContainer>("MarginContainer");
+
+		if (_mainMenu == null)
+			_mainMenu = GetNode<MarginContainer>("MarginContainer");
 
 		if (_creditsMenu != null)
 			_creditsMenu.Visible = false;
