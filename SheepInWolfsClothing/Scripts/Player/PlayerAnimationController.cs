@@ -8,12 +8,13 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: PlayerAnimationController.cs */
-/* Last Modified: October 30, 2026 */
-/* Version: 0.4.0.0 */
-/* Previous Version: 0.3.1.2 */
+/* Last Modified: November 6, 2026 */
+/* Version: 1.0.1.3 */
+/* Previous Version: 0.4.0.0 */
 /* Purpose: Handles player animation and audio. */
-/* Version Changes: Added sound effects for charging and
-walking. */
+/* Version Changes: Added function blocks for functions lacking
+them and removed now unused IsChargeRunStopped() due to animation
+tree rework. */
 /***********************************************************/
 
 // Spent a ton of time messing around to attempt to fix a charge timing issue only to figure only apparentally the animations going into ChargeStart need to be at sync 
@@ -45,7 +46,6 @@ public partial class PlayerAnimationController : AnimationTree
 
 	public bool IsJumping;
 	public bool IsCharging = false;
-	public bool IsChargingStopped = false; 
 	public bool IsChargeRunning = false;
 
 	private bool _walkingPlayerFinished = true;
@@ -68,7 +68,6 @@ public partial class PlayerAnimationController : AnimationTree
 		_playerController.StartedJump += StartJump;
 		_playerController.StartedCharge += StartCharge;
 		_playerController.ReleasedCharge += ReleaseCharge;
-		_playerController.StoppedChargeRun += StopCharge;
 	}
 
 	/*************************************************************************/
@@ -84,7 +83,6 @@ public partial class PlayerAnimationController : AnimationTree
 		_playerController.StartedJump -= StartJump;
 		_playerController.StartedCharge -= StartCharge;
 		_playerController.ReleasedCharge -= ReleaseCharge;
-		_playerController.StoppedChargeRun -= StopCharge;
 	}
 
 	/*************************************************************************/
@@ -97,8 +95,10 @@ public partial class PlayerAnimationController : AnimationTree
 	/************************************************************************/
 	public override void _Process(double delta)
 	{
-		GD.Print("Running: " + IsChargeRunning);
-		GD.Print("Stopped: " + IsChargingStopped);
+		// For debug
+		//GD.Print("Charging: " + IsCharging);
+		//GD.Print("Running: " + IsChargeRunning);
+		//GD.Print("Jumping: " + IsJumping);
 
 		XisMoving = _playerController.Velocity.X != 0;
 		YmovementSpeed = _playerController.Velocity.Y;
@@ -121,15 +121,18 @@ public partial class PlayerAnimationController : AnimationTree
 		IsGrounded = _playerController.IsOnFloor();
 		
 		if (IsGrounded)
-		{
 			IsJumping = false;
-			IsChargingStopped = false;
-		}
 
 		// https://www.reddit.com/r/godot/comments/v1kvv2/how_to_get_the_name_of_current_playing_animation/
 		// Author: u/Druvsaft
 		// Date Acessed: 10/30/26
 		AnimationNodeStateMachinePlayback currentAnimationState = (AnimationNodeStateMachinePlayback) Get("parameters/playback");
+
+		// GD.Print("Current Animation: " + currentAnimationState.GetCurrentNode());
+
+		// If charge button released and player is ready to charge, start charging
+		if (currentAnimationState.GetCurrentNode() == "ChargeReady" && !IsCharging)
+			_playerController.StartChargeRun();
 
 		if (currentAnimationState.GetCurrentNode() == "Walk" && _walkingPlayerFinished)
 		{
@@ -224,22 +227,25 @@ public partial class PlayerAnimationController : AnimationTree
 
 	/*************************************************************************/
 	/* */
-	/* Function name: StopCharge */
-	/* Description: Called whenever charge running stops. */
-	/* Parameters: double delta - time between frames. */
+	/* Function name: WalkingPlayerFinished() */
+	/* Description: Called when the walking player audio has finished. */
+	/* Parameters: none */
 	/* Return Value: none */
 	/* */
 	/************************************************************************/
-	public void StopCharge()
-	{
-		IsChargingStopped = true;
-	}
-
 	private void WalkingPlayerFinished()
 	{
 		_walkingPlayerFinished = true;
 	}
 
+	/*************************************************************************/
+	/* */
+	/* Function name: ChargeRunningPlayerFinished() */
+	/* Description: Called when the charge running player audio has finished. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
 	private void ChargeRunningPlayerFinished()
 	{
 		_chargeRunningPlayerFinished = true;

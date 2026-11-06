@@ -9,10 +9,10 @@
 /* Assignment: Solo Project */
 /* Filename: CharacterController.cs */
 /* Last Modified: Novemeber 6, 2026 */
-/* Version: 1.0.1.1 */
-/* Previous Version: 0.5.1.0 */
-/* Purpose: Changed children to export and changed Ready()
-to a null check fail safe */
+/* Version: 1.0.1.3 */
+/* Previous Version: 1.0.1.1 */
+/* Purpose: Controls the characters input, actions, and collision */
+/* Version Changes: Removed now unused StopChargeRun signal */
 /***********************************************************/
 
 using Godot;
@@ -38,8 +38,6 @@ public partial class CharacterController : CharacterBody2D
 	[Signal]
 	public delegate void ReleasedChargeEventHandler();
 
-	[Signal]
-	public delegate void StoppedChargeRunEventHandler();
 
 	[Signal]
 	public delegate void RespawnPlayerEventHandler();
@@ -261,8 +259,6 @@ public partial class CharacterController : CharacterBody2D
 					_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
 					_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
 
-					EmitSignal(SignalName.StoppedChargeRun);
-
 					EmitSignal(SignalName.RespawnPlayer);
 				}
 			}
@@ -350,8 +346,6 @@ public partial class CharacterController : CharacterBody2D
 
 						_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
 						_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
-
-						EmitSignal(SignalName.StoppedChargeRun);
 					}
 				}
 			}
