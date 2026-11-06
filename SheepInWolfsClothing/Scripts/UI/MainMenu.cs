@@ -8,12 +8,12 @@
 /* Assignment: Solo Project */
 /* Filename: MainMenu.cs */
 /* Last Modified: November 6, 2026 */
-/* Version: 1.0.1.1 */
-/* Previous Version: 0.3.0.0 */
+/* Version: 1.0.1.2 */
+/* Previous Version: 1.0.1.1 */
 /* Purpose: Handles the main menu and all functions tied
 to its buttons. */
-/* Version Changes: Changed variables to export and changed
-get node to null failsafe. */
+/* Version Changes: Rewrote how main game is loaded in order
+to fix errors. */
 /***********************************************************/
 
 using Godot;
@@ -47,14 +47,11 @@ public partial class MainMenu : Control
 	/************************************************************************/
 	public override void _Ready()
 	{
-		if (_mainGame == null)
-			_mainGame = ResourceLoader.Load<PackedScene>(_mainGamePathName);
-
 		if (_creditsMenu == null)
 			_creditsMenu = GetNode<Control>("CreditsMenu");
 		
 		if (_audioSettingsMenu == null)
-		_audioSettingsMenu = GetNode<Control>("AudioSettingsMenu");
+			_audioSettingsMenu = GetNode<Control>("AudioSettingsMenu");
 
 		if (_mainMenu == null)
 			_mainMenu = GetNode<MarginContainer>("MarginContainer");
@@ -92,9 +89,11 @@ public partial class MainMenu : Control
 	/* */
 	/************************************************************************/
 	private void OnPlayButtonPressed()
-	{	
-		if (_mainGame != null)
-			GetTree().ChangeSceneToPacked(_mainGame);
+	{
+		//! I don't like this since an invalid path can be entered but I think this made
+		// the errors stop I don't know how but it did so yay
+		if (_mainGamePathName != null)
+			GetTree().ChangeSceneToFile(_mainGamePathName);
 		else
 			GD.PrintErr("Main game not found");
 	}

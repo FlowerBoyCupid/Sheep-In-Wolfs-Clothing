@@ -102,6 +102,14 @@ public partial class GameManager : Node2D
 			GD.PrintErr("Main menu not found");
     }
 
+    /*************************************************************************/
+	/* */
+	/* Function name: ReloadCurrentScene() */
+	/* Description: Reloads the current scene. */
+	/* Parameters: none */
+	/* Return Value: none */
+	/* */
+	/************************************************************************/
     public void ReloadCurrentScene()
     {
         _reloadingScene = true;

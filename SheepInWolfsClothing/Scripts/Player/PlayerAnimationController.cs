@@ -97,6 +97,9 @@ public partial class PlayerAnimationController : AnimationTree
 	/************************************************************************/
 	public override void _Process(double delta)
 	{
+		GD.Print("Running: " + IsChargeRunning);
+		GD.Print("Stopped: " + IsChargingStopped);
+
 		XisMoving = _playerController.Velocity.X != 0;
 		YmovementSpeed = _playerController.Velocity.Y;
 
