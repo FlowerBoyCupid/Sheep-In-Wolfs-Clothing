@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://drufds10pvx2m"]
 
 [ext_resource type="Script" uid="uid://c0exj7h4i4heh" path="res://Scripts/Player/CharacterController.cs" id="1_p3pgs"]
-[ext_resource type="Texture2D" uid="uid://76or5i6uk65d" path="res://Sprites (New)/Player/SheepChargeReady.png" id="2_lwxoj"]
 [ext_resource type="Texture2D" uid="uid://k3faipy6wgvg" path="res://Sprites (New)/Player/SheepIdle.png" id="2_qfxsk"]
-[ext_resource type="Texture2D" uid="uid://b5kirwuffpa83" path="res://Sprites (New)/Player/SheepCharge.png" id="2_riicm"]
+[ext_resource type="Texture2D" uid="uid://76or5i6uk65d" path="res://Sprites (New)/Player/SheepChargeReady.png" id="2_riicm"]
+[ext_resource type="Texture2D" uid="uid://b5kirwuffpa83" path="res://Sprites (New)/Player/SheepCharge.png" id="3_lwxoj"]
 [ext_resource type="Texture2D" uid="uid://dsnntn0tygq8t" path="res://Sprites (New)/Player/SheepJump.png" id="3_rc3s7"]
 [ext_resource type="Texture2D" uid="uid://his8l4asmnfg" path="res://Sprites (New)/Player/SheepWalk.png" id="4_qfxsk"]
 [ext_resource type="Script" uid="uid://dx0r5dlbpc57l" path="res://Scripts/Player/PlayerAnimationController.cs" id="6_riicm"]
@@ -499,29 +499,30 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_lwxoj"]
 resource_name = "WalkLeft"
+loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("BodySprite:animation")
+tracks/0/path = NodePath("BodySprite:flip_h")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"Walk"]
+"values": [true]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("BodySprite:flip_h")
+tracks/1/path = NodePath("BodySprite:animation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [&"Walk"]
 }
 
 [sub_resource type="Animation" id="Animation_wwo2x"]
@@ -575,73 +576,77 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ktvqs"]
-size = Vector2(28, 29)
+size = Vector2(30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cki3g"]
+atlas = ExtResource("2_riicm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsig3"]
+atlas = ExtResource("3_lwxoj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h13lf"]
+atlas = ExtResource("3_lwxoj")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_auh0w"]
-atlas = ExtResource("2_riicm")
-region = Rect2(34, 0, 32, 36)
+atlas = ExtResource("3_lwxoj")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m07bo"]
-atlas = ExtResource("2_riicm")
-region = Rect2(66, 0, 32, 36)
+atlas = ExtResource("3_lwxoj")
+region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_liw3i"]
-atlas = ExtResource("2_riicm")
-region = Rect2(98, 0, 32, 36)
+atlas = ExtResource("3_lwxoj")
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gtn8k"]
-atlas = ExtResource("2_riicm")
-region = Rect2(130, 0, 32, 36)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6bd04"]
-atlas = ExtResource("2_riicm")
-region = Rect2(2, 0, 32, 36)
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfxsk"]
+atlas = ExtResource("2_qfxsk")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_riicm"]
 atlas = ExtResource("2_qfxsk")
-region = Rect2(0, 0, 34, 36)
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lwxoj"]
-atlas = ExtResource("2_qfxsk")
-region = Rect2(34, 0, 34, 36)
+atlas = ExtResource("3_rc3s7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtn8k"]
+atlas = ExtResource("3_rc3s7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bd04"]
+atlas = ExtResource("3_rc3s7")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f1qtq"]
 atlas = ExtResource("3_rc3s7")
-region = Rect2(34, 0, 32, 36)
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wwo2x"]
-atlas = ExtResource("3_rc3s7")
-region = Rect2(98, 0, 32, 36)
+atlas = ExtResource("4_qfxsk")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a5c0v"]
-atlas = ExtResource("3_rc3s7")
-region = Rect2(66, 0, 32, 36)
+atlas = ExtResource("4_qfxsk")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4btnd"]
-atlas = ExtResource("3_rc3s7")
-region = Rect2(2, 0, 32, 36)
+atlas = ExtResource("4_qfxsk")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mbux3"]
 atlas = ExtResource("4_qfxsk")
-region = Rect2(1, 0, 32, 36)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cki3g"]
-atlas = ExtResource("4_qfxsk")
-region = Rect2(33, 0, 32, 36)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tsig3"]
-atlas = ExtResource("4_qfxsk")
-region = Rect2(65, 0, 32, 36)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h13lf"]
-atlas = ExtResource("4_qfxsk")
-region = Rect2(97, 0, 32, 36)
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j4fqr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_lwxoj")
+"texture": SubResource("AtlasTexture_cki3g")
 }],
 "loop": 1,
 "name": &"ChargeReady",
@@ -649,16 +654,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_tsig3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h13lf")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_auh0w")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m07bo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_liw3i")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gtn8k")
 }],
 "loop": 1,
 "name": &"ChargeRun",
@@ -666,7 +671,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6bd04")
+"texture": SubResource("AtlasTexture_liw3i")
 }],
 "loop": 1,
 "name": &"ChargeStart",
@@ -674,18 +679,18 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_riicm")
+"texture": SubResource("AtlasTexture_qfxsk")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lwxoj")
+"texture": SubResource("AtlasTexture_riicm")
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 1.5
+"speed": 1.2
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_f1qtq")
+"texture": SubResource("AtlasTexture_lwxoj")
 }],
 "loop": 1,
 "name": &"JumpAscend",
@@ -693,7 +698,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wwo2x")
+"texture": SubResource("AtlasTexture_gtn8k")
 }],
 "loop": 1,
 "name": &"JumpDescend",
@@ -701,7 +706,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_a5c0v")
+"texture": SubResource("AtlasTexture_6bd04")
 }],
 "loop": 1,
 "name": &"JumpPeak",
@@ -709,7 +714,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4btnd")
+"texture": SubResource("AtlasTexture_f1qtq")
 }],
 "loop": 1,
 "name": &"JumpReady",
@@ -717,21 +722,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_wwo2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5c0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4btnd")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_mbux3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cki3g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tsig3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h13lf")
 }],
 "loop": 1,
 "name": &"Walk",
 "speed": 5.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gs0y"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6bd04"]
 animation = &"ChargeReadyLeft"
@@ -918,7 +925,7 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6bd04"]
 advance_mode = 2
-advance_expression = "IsJumping && IsGrounded"
+advance_expression = "IsJumping"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ry64c"]
 advance_mode = 2
@@ -953,11 +960,23 @@ advance_expression = "IsGrounded && IsChargeRunning"
 advance_mode = 2
 advance_expression = "IsGrounded && !IsChargeRunning"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eu1fl"]
+advance_mode = 2
+advance_expression = "YmovementSpeed > FreefallThresholdVelocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uvhm5"]
+advance_mode = 2
+advance_expression = "YmovementSpeed > FreefallThresholdVelocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dcc2p"]
+advance_mode = 2
+advance_expression = "YmovementSpeed > FreefallThresholdVelocity"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qfxsk"]
 states/ChargeReady/node = SubResource("AnimationNodeBlendSpace1D_riicm")
 states/ChargeReady/position = Vector2(441, 521)
 states/ChargeRun/node = SubResource("AnimationNodeBlendSpace1D_lwxoj")
-states/ChargeRun/position = Vector2(1146, 254)
+states/ChargeRun/position = Vector2(1155.3334, 246.66667)
 states/ChargeStart/node = SubResource("AnimationNodeBlendSpace1D_wwo2x")
 states/ChargeStart/position = Vector2(173, 410)
 states/End/position = Vector2(1301, 99)
@@ -966,7 +985,7 @@ states/Idle/position = Vector2(193, 154)
 states/JumpAscend/node = SubResource("AnimationNodeBlendSpace1D_a5c0v")
 states/JumpAscend/position = Vector2(666, -59)
 states/JumpDescend/node = SubResource("AnimationNodeBlendSpace1D_4btnd")
-states/JumpDescend/position = Vector2(1301, 17)
+states/JumpDescend/position = Vector2(1301, 15.666667)
 states/JumpPeak/node = SubResource("AnimationNodeBlendSpace1D_mbux3")
 states/JumpPeak/position = Vector2(1023, -30)
 states/JumpReady/node = SubResource("AnimationNodeBlendSpace1D_cki3g")
@@ -974,18 +993,17 @@ states/JumpReady/position = Vector2(452, 50)
 states/Start/position = Vector2(-1, 114)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_tsig3")
 states/Walk/position = Vector2(476, 272)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_mbux3"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_tsig3"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_h13lf"), "ChargeRun", "Idle", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_m07bo"), "ChargeRun", "JumpReady", SubResource("AnimationNodeStateMachineTransition_liw3i"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_6bd04"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_ry64c"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_2aw7e"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_n8uq3"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_sr4h7"), "JumpPeak", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_fo6gq"), "JumpDescend", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_w63vb"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_dcono")]
-graph_offset = Vector2(-149.81094, -67.689804)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_wwo2x"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_a5c0v"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_4btnd"), "Idle", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_mbux3"), "ChargeStart", "Idle", SubResource("AnimationNodeStateMachineTransition_cki3g"), "ChargeStart", "ChargeReady", SubResource("AnimationNodeStateMachineTransition_tsig3"), "ChargeReady", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_h13lf"), "ChargeRun", "Idle", SubResource("AnimationNodeStateMachineTransition_auh0w"), "Idle", "JumpReady", SubResource("AnimationNodeStateMachineTransition_m07bo"), "ChargeRun", "JumpReady", SubResource("AnimationNodeStateMachineTransition_liw3i"), "JumpReady", "JumpAscend", SubResource("AnimationNodeStateMachineTransition_gtn8k"), "Walk", "JumpReady", SubResource("AnimationNodeStateMachineTransition_6bd04"), "JumpAscend", "JumpPeak", SubResource("AnimationNodeStateMachineTransition_ry64c"), "Walk", "ChargeStart", SubResource("AnimationNodeStateMachineTransition_2aw7e"), "ChargeStart", "Walk", SubResource("AnimationNodeStateMachineTransition_n8uq3"), "JumpPeak", "Idle", SubResource("AnimationNodeStateMachineTransition_sr4h7"), "JumpPeak", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_qv8p0"), "JumpPeak", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_fo6gq"), "JumpDescend", "ChargeRun", SubResource("AnimationNodeStateMachineTransition_w63vb"), "JumpDescend", "Idle", SubResource("AnimationNodeStateMachineTransition_dcono"), "ChargeRun", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_eu1fl"), "Idle", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_uvhm5"), "Walk", "JumpDescend", SubResource("AnimationNodeStateMachineTransition_dcc2p")]
+graph_offset = Vector2(116.18906, -90.689804)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gs0y"]
-
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376 node_paths=PackedStringArray("_jumpFrameBufferTimer", "_chargeFrameBufferTimer", "_playerRaycast", "_playerSprite")]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=604108376 node_paths=PackedStringArray("_jumpFrameBufferTimer", "_chargeFrameBufferTimer", "_breakableWallBufferTimer", "_playerRaycast", "_playerSprite")]
 collision_layer = 2
 collision_mask = 41
 safe_margin = 0.2
 script = ExtResource("1_p3pgs")
 _jumpFrameBufferTimer = NodePath("JumpFrameBufferTimer")
 _chargeFrameBufferTimer = NodePath("ChargeFrameBufferTimer")
+_breakableWallBufferTimer = NodePath("BreakableWallBufferTimer")
 _playerRaycast = NodePath("ShapeCast2D")
 _playerSprite = NodePath("BodySprite")
 
@@ -993,7 +1011,7 @@ _playerSprite = NodePath("BodySprite")
 libraries/ = SubResource("AnimationLibrary_lwxoj")
 
 [node name="BodyCollisionBox" type="CollisionShape2D" parent="." unique_id=1871119982]
-position = Vector2(-1, -14.5)
+position = Vector2(0, -14.5)
 shape = SubResource("RectangleShape2D_ktvqs")
 
 [node name="BodySprite" type="AnimatedSprite2D" parent="." unique_id=121281737]
@@ -1002,22 +1020,9 @@ animation = &"Idle"
 autoplay = "Idle"
 offset = Vector2(0, -16)
 
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1785927096 node_paths=PackedStringArray("_playerController")]
-tree_root = SubResource("AnimationNodeStateMachine_qfxsk")
-anim_player = NodePath("../AnimationPlayer")
-parameters/ChargeReady/blend_position = 0.0
-parameters/ChargeRun/blend_position = 0.0
-parameters/ChargeStart/blend_position = 0.0
-parameters/Idle/blend_position = 0.0
-parameters/JumpAscend/blend_position = 0.0
-parameters/JumpDescend/blend_position = 0.0
-parameters/JumpPeak/blend_position = 0.0
-parameters/JumpReady/blend_position = 0.0
-parameters/Walk/blend_position = 0.0
-script = ExtResource("6_riicm")
-_playerController = NodePath("..")
-_walkingAudio = ExtResource("8_wwo2x")
-_chargingAudio = ExtResource("9_a5c0v")
+[node name="BreakableWallBufferTimer" type="Timer" parent="." unique_id=1912431212]
+wait_time = 0.05
+one_shot = true
 
 [node name="ChargeFrameBufferTimer" type="Timer" parent="." unique_id=1475542879]
 wait_time = 0.15
@@ -1034,6 +1039,23 @@ position = Vector2(0, -16)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_3gs0y")
 target_position = Vector2(0, 20)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=897427237 node_paths=PackedStringArray("_playerController")]
+tree_root = SubResource("AnimationNodeStateMachine_qfxsk")
+anim_player = NodePath("../AnimationPlayer")
+parameters/ChargeReady/blend_position = 0.0
+parameters/ChargeRun/blend_position = 0.0
+parameters/ChargeStart/blend_position = 0.0
+parameters/Idle/blend_position = 0.0
+parameters/JumpAscend/blend_position = 0.0
+parameters/JumpDescend/blend_position = 0.0
+parameters/JumpPeak/blend_position = 0.0
+parameters/JumpReady/blend_position = 0.0
+parameters/Walk/blend_position = 0.0
+script = ExtResource("6_riicm")
+_playerController = NodePath("..")
+_walkingAudio = ExtResource("8_wwo2x")
+_chargingAudio = ExtResource("9_a5c0v")
 
 [connection signal="timeout" from="ChargeFrameBufferTimer" to="." method="OnChargeFrameBufferTimeout"]
 [connection signal="timeout" from="JumpFrameBufferTimer" to="." method="OnJumpFrameBufferTimeout"]

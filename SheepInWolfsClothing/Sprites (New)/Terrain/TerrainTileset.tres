@@ -4,11 +4,19 @@
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iqvoq"]
 texture = ExtResource("1_73m35")
+2:0/next_alternative_id = 2
 2:0/0 = 0
+2:0/1 = 1
+2:0/1/flip_h = true
+2:0/1/transpose = true
 4:0/0 = 0
 4:0/0/probability = 0.1
 4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/next_alternative_id = 3
 2:1/0 = 0
+2:1/2 = 2
+2:1/2/flip_h = true
+2:1/2/transpose = true
 4:1/0 = 0
 4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 5:1/0 = 0

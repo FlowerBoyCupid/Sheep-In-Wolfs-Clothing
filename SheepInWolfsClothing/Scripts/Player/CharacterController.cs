@@ -8,11 +8,12 @@
 /* Professor Name: Prof Jackslitch */
 /* Assignment: Solo Project */
 /* Filename: CharacterController.cs */
-/* Last Modified: Novemeber 6, 2026 */
-/* Version: 1.0.1.3 */
-/* Previous Version: 1.0.1.1 */
+/* Last Modified: Novemeber 7, 2026 */
+/* Version: 2.0.0.0 */
+/* Previous Version: 1.0.1.3 */
 /* Purpose: Controls the characters input, actions, and collision */
-/* Version Changes: Removed now unused StopChargeRun signal */
+/* Version Changes: Fixed input buffers being carried past
+respawn and added a breakable wall buffer. */
 /***********************************************************/
 
 using Godot;
@@ -42,6 +43,21 @@ public partial class CharacterController : CharacterBody2D
 	[Signal]
 	public delegate void RespawnPlayerEventHandler();
 
+	[Export]
+	private Timer _jumpFrameBufferTimer;
+	[Export]
+	private Timer _chargeFrameBufferTimer;
+
+	[Export]
+	private Timer _breakableWallBufferTimer;
+
+	[Export]
+	private ShapeCast2D _playerRaycast;
+
+	[Export]
+	private AnimatedSprite2D _playerSprite;
+
+
 	public const float PixelsPerMeter = 16;
 	public const float MHorizonalSpeed = 10f;
 	public const float JumpVelocity = -25f;
@@ -66,17 +82,6 @@ public partial class CharacterController : CharacterBody2D
 	private bool _movementLocked = false;
 
 	public bool IsCharging {get; private set;}
-
-	[Export]
-	private Timer _jumpFrameBufferTimer;
-	[Export]
-	private Timer _chargeFrameBufferTimer;
-
-	[Export]
-	private ShapeCast2D _playerRaycast;
-
-	[Export]
-	private AnimatedSprite2D _playerSprite;
 
 
 	/*************************************************************************/
@@ -259,6 +264,10 @@ public partial class CharacterController : CharacterBody2D
 					_currentChargeHorizontalVelocity = MHorizonalSpeed + ChargeInitialOffset;
 					_currentChargeJumpVelocity = JumpVelocity + ChargeInitialOffset;
 
+					// When player respawns, buffered input should not still be stored
+					OnJumpFrameBufferTimeout();
+					OnChargeFrameBufferTimeout();
+
 					EmitSignal(SignalName.RespawnPlayer);
 				}
 			}
@@ -329,18 +338,38 @@ public partial class CharacterController : CharacterBody2D
 				// If player has charged and tile detected is breakable
 				if (IsCharging)
 				{
+					bool breakableWallFound = false;
+
 					// This probably would be better as a seperate tilemap layer for breakable walls
 					if (currentTile != null && (bool) currentTile.GetCustomData("breakable"))
+					{
+						breakableWallFound = true;
 						tileMapLayer.EraseCell(cellLocation);
+					}
 					// Attempt to erase above tile as well
 					if (tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)) != null && (bool) tileMapLayer.GetCellTileData(cellLocation - new Vector2I(0, 1)).GetCustomData("breakable"))
+					{
+						breakableWallFound = true;
 						tileMapLayer.EraseCell(cellLocation - new Vector2I(0, 1));
+					}
 					// and below...
 					if (tileMapLayer.GetCellTileData(cellLocation + new Vector2I(0, 1)) != null && (bool) tileMapLayer.GetCellTileData(cellLocation + new Vector2I(0, 1)).GetCustomData("breakable"))
+					{
+						breakableWallFound = true;
 						tileMapLayer.EraseCell(cellLocation + new Vector2I(0, 1));
+					}
+
+					//! This timer may be a yucky way of fixing the stop on breakable walls problem (there is probably a better solution)
+					// but from my testing it seems to work so hopefully its fine
+					if (breakableWallFound)
+					{
+						breakableWallFound = false;
+
+						_breakableWallBufferTimer.Start();
+					}
 					
 					// if player is still colliding with wall after tile erase, stop charging
-					if (IsOnWall())
+					if (IsOnWall() && _breakableWallBufferTimer.TimeLeft == 0)
 					{
 						IsCharging = false;
 

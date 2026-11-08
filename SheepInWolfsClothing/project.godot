@@ -33,6 +33,7 @@ project/assembly_name="Sidescroller TM"
 [global_group]
 
 Tilemap=""
+Danger=""
 
 [gui]
 
